@@ -1,0 +1,25 @@
+name: Fel i kompendiet
+description: Räknefel, felaktiga svar, stavfel, trasiga hänvisningar eller figurer
+title: "Fel: "
+labels: ["typ: rättelse"]
+body:
+  - type: input
+    id: plats
+    attributes:
+      label: Var?
+      description: Kapitel, avsnitt, sida eller uppgiftsnummer i PDF:en
+      placeholder: "Kap. 3, uppgift 3.7, sida 41"
+    validations:
+      required: true
+  - type: textarea
+    id: fel
+    attributes:
+      label: Vad är fel?
+      description: Beskriv felet och, om du vet, vad som är rätt
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Vilken version av PDF:en (t.ex. v1.0)?
