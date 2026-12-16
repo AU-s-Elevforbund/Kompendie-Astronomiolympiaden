@@ -1,0 +1,214 @@
+
+\chapter{Kosmologi}
+Kosmologi är ett fält inom astrofysik som undersöker universums utveckling, storskaliga struktur och framtida utsikter. För att kunna studera detta på en sådan skala gör man ett fundamentalt antagande som brukar kallas den \textbf{Kosmologiska principen}. Antagandet lyder att universum ser likadant ut, oavsett vart man befinner sig, i stor skala. Självklart finns olika mikrotillstånd, men makrotillståndet anses konstant. Detta har olika följder, till exempel antas universum ha konstant medeldensitet. Man antar dessutom att universum beter sig enligt en inflationsmodell.  
+\section{Hubbles lag}
+
+
+En av de första upptäckterna som gjordes och som även är ytterst relevant är Hubbles observationer och hans lag. Hubble observerade att hastigheten som galaxer rörde sig med bort från oss, var beroende av dess avstånd till oss på jorden. 
+\begin{equation}
+    v = H_0\cdot r, 
+\end{equation}
+där $H_0$ = 70 km/s/Mpc.
+Denna lag låter oss också, med lite omskrivningar, uppskatta universums ålder. I verkligheten är denna uppskattning inte optimal utan man behöver göra lite mer avancerade beräkningar. 
+\begin{equation}
+v=H_0 \cdot r  \Leftrightarrow v=H_0v{t_H}   \Leftrightarrow  t_H = \frac{1}{H_0}
+\end{equation}
+
+\section{Skalfaktorn}
+För att mäta universums utveckling använder man \textbf{skalfaktorn}. Det är svårt att göra absoluta beräkningar av hur universum ändras och denna är därför relativ en viss epok eller tidsperiod. Skalfaktorn för avstånd är definierad enligt följande:
+\begin{equation}
+    R = r_0a(t) \; \,\, ;\,\, a(t_0)=1
+\end{equation}
+Där $a(t)$ är skalfaktorn och $r_0$ är avståndet då $t = t_0$, det vill säga det avstånd man använder som bas när man universum dras ut. Detta kan bäst visualiseras genom att betrakta två punkter på en ballong. När man börjar blåsa upp ballongen kommer punkterna ha avståndet $r_0$. När man sedan fortsätter blåser upp den kommer avståndet att öka. Skalfaktorn blir då hur mycket $r_0$ skalats om till $R$ när man blåst upp ballongen. 
+\subsection{Massdensitet}
+Om man nu använder den kosmologiska principen, och antar att universum expanderar homogent i alla riktningar, kan man betrakta universums expansion som en sfär. Om man gör detta, finns det tre riktningar: $R_x,R_y,R_z$. Detta ger om man applicerar skalfaktorn: $a(t)(r_{x0},r_{y0},r_{z0}) = \overline{R}$.  \textbf{\textsl{Följande är kursivt}}. Genom att göra ett koordinatbyte kan man härleda volymen för sfären. Detta görs med sfäriska koordinater. Här betecknar $\phi$ vinkeln mot z-axeln och $\theta$ vinkeln mot xy-planet.  
+\begin{equation*}
+    \begin{cases}
+        x = |\overline{R}| \sin{\theta}\cos{\phi}\\
+        y = |\overline{R}| \sin{\theta}\sin{\phi}\\
+        z = |\overline{R}| \cos{\theta}\\
+    \end{cases}
+\end{equation*}
+Intervallen ges av följande: $0 \leqslant \theta \leqslant 2\pi $ och $0 \leqslant \phi \leqslant \pi $. Beloppet av $\overline{R}$ kommer sedan användas i ekvationen. Volymen av sfären man undersöker ges då enligt följande, funktionaldeterminanten motsvarar väsentligen den korrigering av de infinitesimala delarna man summerar i integralen till det koordinatsystem man jobbar i:
+\begin{equation*}
+V = \int_{0}^{|\overline{R}|}\int_{0}^{2\pi}\int_{0}^{\pi} \left |\frac{\partial(x,y,z)}{\partial (|\overline{R}|, \theta, \phi)}\right | \; \; d|\overline{R}|d\theta d\phi =\int_{0}^{|\overline{R}|}\int_{0}^{2\pi}\int_{0}^{\pi} |\overline{R}|^2 \sin{\phi} \; \;d|\overline{R}|d\theta d\phi = \frac{4\pi|\overline{R}|^3}{3}
+\end{equation*}
+Nu ska vi behandla det som kan vara relevant i detta fall. $|\overline{R}| = a(t)|(r_{x0},r_{y0},r_{z0})| = a(t)|\overline{r_0}|$. Om vi då sätter in detta i en ekvation får vi följande:
+\begin{equation}
+V = \frac{4\pi a(t)^3|\overline{r_0}|^3}{3}
+\end{equation}
+Vi kan här se att volymen expanderar med en skalfaktor av potensgrad 3. Detta är vad vi förväntar oss eftersom rummet är tredimensionellt. Det som är verkligt relevant här är densiteten av massa $\rho_M$. 
+\begin{equation}
+\rho_M = \frac{M}{V} = M \cdot \frac{3}{4\pi a(t)^3|\overline{r_0}|^3}
+\end{equation}
+Vi vill då undersöka den relativa ändringen av densiteten så vi betraktar kvoten av densiteten i en given tidpunkt och densiteten i den punkt man ansätter som $t_0$. 
+\begin{equation}
+\frac{\rho_M(t)}{\rho_{M,0}} = \frac{1}{a(t)^3} \Leftrightarrow \rho_M (t) = \frac{\rho_{M,0}}{a(t)^3}
+\end{equation}
+Eftersom $a(t) \geqslant 1$ kommer detta innebära att $\rho (t)$ avtar med tiden. Detta är också i linje med vad vi förväntar oss, när universum expanderar kommer också dess massdensitet bli lägre då skalfaktorn blir större. Denna densitet inkluderar både synlig materia och osynlig materia, alltså mörk materia.
+\\\\
+\subsection{Bakgrundsstrålningen}
+Under 1900-talet upptäckte man att universum har \textbf{bakgrundsstrålning}. Detta innebär faktiskt att rymden har en temperatur man kan modellera. Svartkroppsstrålning är en bra modell för hur denna strålning fungerar. Det innebär att vi kan använda oss av Wiens lag för att undersöka vad som händer när universum expanderar. 
+\begin{equation}
+\lambda_0 = \frac{b}{T_0} ,
+\end{equation}
+där $b$ = 2,898 mm K. Om vi nu också tänker att universums expansion drar ut ljus och bakgrundsstrålning kan vi hitta nya användbara sammanhang genom att modellera detta med dopplerförskjutning. Om $\lambda$ är den våglängd som emitterats och $\lambda_0$ är den våglängd som vi kan observera gäller sambandet $\lambda = a(t)\lambda_0$ eftersom vi tänker oss att ljuset sträcks ut med universums expansion. Dopplers lag ger oss då:
+\begin{equation}
+\frac{\lambda_0 - \lambda}{\lambda} = z \Leftrightarrow \frac{\lambda_0}{\lambda} = 1 + z \Leftrightarrow \frac{\lambda_0}{a(t)\lambda_0} = 1+z \Leftrightarrow a(t) = \frac{1}{1+z}
+\end{equation}
+Detta samband är det som oftast är relevant när man räknar på, och mäter skalfaktorn. När man vill beskriva skalfaktorn talar man ofta om den kosmologiska rödförskjutningen $z$. Dennaa beskriver ungefär hur mycket universum dragits ut. För bakgrundsstrålning kan man använda Wiens förskjutningslag för att finna dess temperatur. 
+\begin{equation}
+\frac{T_0}{a(t)} = T
+\end{equation}
+Detta är rimligt eftersom $T_0$ är bakgrundsstrålningens temperatur vid $t_0$, det vill säga då det ljuset utsändes, och denna förväntas avta när universum expanderar eftersom strålningsdensiteten sprids ut mer. Man kan också tänka på det som att bakgrundsstrålningens våglängd dras ut.
+\\\\
+Enligt relativitetsteorin är massa och energi två sidor av samma mynt så vi kan därför studera densiteten av bakgrundsstrålningen i universum och hur den förändras med $a$. Vi kan använda Stefan-Boltzmanns lag med strålningskonstanten, modifierad $\sigma$. Detta ger följande relation:
+\begin{equation}
+\rho_R = \frac{4\sigma}{c}T^4
+\end{equation}
+Eftersom vi har $T = \frac{T_0}{a(t)}$ kan vi skriva om detta ger då en omskrivning som ger oss hur strålningsdensiteten relaterar till skalfaktorn. 
+\begin{equation}
+\rho_R = \frac{4\sigma T_0^4}{a(t)^4c} = \frac{\rho_{R,0}}{a(t)^4}
+\end{equation}
+
+\subsection*{Viktiga formler}
+Vi samlar nu de viktigaste formlerna om skalfaktorn när det kommer till räkningar med rödförskjutning.
+
+\begin{center}
+    \begin{tcolorbox}
+        $$\rho_0(1+z)^3=\rho (t)$$
+        $$a(t)= \frac{1}{1+z}$$
+        $$T_0(1+z) = T$$
+    \end{tcolorbox}
+\end{center}
+
+
+\section{Friedmanns första ekvation}
+En av de centrala frågorna inom kosmologi är universums geometri eller övergripande kurvatur. Det handlar väsentligen om hur vi kan förstå de geometriska axiom som kan användas. Faktumet att vi kan ha olika geometrier är något som kommit från den allmänna relativitetsteorin. De tre möjliga geometrierna enligt den kosmologiska principen är följande: 
+\begin{itemize}
+    \item Platt (Motsvarande euklidisk geometri)
+    \item Sfäriskt (Motsvarande sfäriskt geometri)
+    \item Sadelformat (Motsvarande hyperbolisk geometri)
+\end{itemize}
+Den geometri som vi är vana med att räkna på i skolan är euklidisk, men det finns även geometrier på andra ytor. Exempelvis kan man på en sfär ha två linjer som är räta mot samma linje, som sedan möts - medan detta inte går för platta ytor, alltså i euklidisk geometri. Om universum är slutet, d.v.s sfärisk geometri, kommer universum att krympa efter tid eftersom skalfaktorn inte skulle ha en strängt positiv derivata. 
+
+\subsection{Grundläggande potentialrelation}
+För att härleda delar av denna ekvation med Newtonsk mekanik kan man betrakta en potentialrelation. Denna består av potentiell energi och rörelseenergi. 
+\begin{equation*}
+E_{pot} + E_{kin} = E_{tot}
+\end{equation*}
+Om man betraktar en punkt på en sfär, där sfären motsvarar universum och all massa innanför är universums massa $M$, man befinner sig även avståndet $R$ från centrum. Vi vet från banmekaniken att vi då kan uttrycka detta som:
+\begin{equation*}
+\frac{mv^2}{2} - \frac{GMm}{R} = E
+\end{equation*}
+Ett annat utfall ur allmän relativitet är att den totala energin är beroende av Universums inneboende geometri, vi uttrycker detta som
+\begin{equation}
+    \frac{mv^2}{2} - \frac{GMm}{R} = -\frac{1}{2}mkc^2r_0^2,
+\end{equation}
+där konstanten $k$ antar endast värden $1 , -1 , 0$. $k=1$ om universum är slutet/sfäriskt, $k=0$ om det är platt/euklidiskt och $k=-1$ om det är öppet/hyperboliskt. Beroende på dess värde kommer den totala energin i universum då att vara positiv ($k = -1$), negativ ($k = 1$) eller 0 ($k = 0$). Då energin är negativ kommer universum krympa efter en tid, om energin är positiv eller 0 kommer universum fortsätta att växa för evigt. Observationer med ett flertal teleskop (men viktigast av WMAP) har visat att $k=0$ med hög precision.
+
+\subsection{Hubble och omskrivning}
+Vi kan skriva om Hubbles lag med hjälp av skalfaktorn. $r = a(t)r_0$ vilket ger tidsderivatan $v = \frac{dr}{dt} = \dot a(t) r_0$. Vi får då att Hubbles lag ger följande:
+\begin{equation}
+H(t) = \frac{\dot a(t)}{a(t)}
+\end{equation}
+Vi kan nu bearbeta potentialuttrycket med ett antal omskrivningar, vi vet bland annat att $M = V\rho = \frac{4}{3}\pi (a(t)r_0)^3\rho(t) = \frac{4}{3}\pi r(t)^3\rho(t)$. Med dessa omskrivningar och genom att dividera med $m$ får vi följande, där andra uttrycket följer vid division med $a(t)^2$:
+\begin{align}
+v^2 - \frac{2GM}{r_0 a(t)}&= -kc^2r_0^2 \Leftrightarrow \\
+H^2 - \frac{8G\pi}{3}\rho &= -\frac{kc^2}{a(t)^2}.
+\end{align}
+$\rho$ i detta uttrycket är summan av både massdensiteten och strålningsdensiteten i Universum eftersom den allmänna relativitetsteorin säger att all energi utför dragningskraft. Eftersom $H$ innehåller en tidsderivata av $a$ i sig kan denna relationen ses som en differentialekvation med vilken man kan lösa universums utveckling. Detta är det vi kallar för \textbf{den första Friedmannekvationen}.
+\\\\
+Det finns olika modeller för hur universum utvecklats men den hittills bästa är $\Lambda_{CDM}$. Denna modell innehåller någonting som heter \textbf{mörk energi}, betecknas $\Lambda$. $\Lambda$ kallas även för \textbf{den kosmologiska konstanten} då den först formulerades av Einstein på 20-talet. Denna har uppkommit för att korrigera relationen vi har ovan för att kompensera för densitet vi inte kan observera. \textbf{Observera!} Detta är inte samma som mörk materia som bara är vanlig materia som är osynlig. Densiteten av mörk energi antas vara konstant oavsett universums storlek. Man kan alltså se det som en densitet av själva rymden i sig, vilket är hur man försöker förklara densiteten med kvantfysik. Med detta skriver vi om Friedmannekvationen till
+\begin{equation}
+H^2 = \frac{8\pi G \rho}{3} - \frac{kc^2}{a(t)^2} + \frac{\Lambda c^2}{3},
+\end{equation}
+dock brukar vi inkludera $\Lambda$ i $\rho$ som en del av den totala densiteten. En annan viktig konstant är den kritiska densiteten $\rho_{cr}$. Denna kan man få genom att observera precis den energi som krävs för att något på randen av sfären vi betraktar ska kunna undkomma. Detta motsvarar också då $k = 0$ för vår tidigare ekvation. Det följer då att den kritiska densiteten är:
+\begin{equation}
+\rho_{cr} = \frac{3H_0^2}{8G\pi}
+\end{equation}
+
+\subsection{Densitetskvoter}
+Ett sätt som man ofta beskriver kosmologiska storheter är med \textbf{densitetskvoten} $\Omega$. Denna är definierad som den relativa densiteten av något bidrag genom den kritiska densiteten. Det är ett bra mått eftersom man då lätt kan avgöra om universum är öppet eller slutet. 
+\begin{equation}
+\Omega = \frac{\rho}{\rho_{cr}}
+\end{equation}
+Om man antar att den totala densiteten är den kritiska densiteten, d.v.s att universum har platt geometri, så kommer dessa bidrag av densitetskvoter bli 1. De bidrag man får då är från mörk energi, materia och strålning. Relevant är att det också finns bidrag från universums kurvatur, men denna är 0 eftersom universum antas vara platt. 
+\begin{equation}
+\Omega_\Lambda + \Omega_M + \Omega_R = 1
+\end{equation}
+Om universum inte är platt och energin därav inte är noll kan man inkludera den extra termen som en densitetskvot $\Omega_k$. Den behandlas hädanefter som en extra energidensitet.
+\subsection{Densitetskvoter och Friedmann}
+För att göra räkningar lättare kan man skriva om Friedmannekvationen i termer av densitetskvoter och skalfaktorer. Dessutom har vi också funnit tidigare relationer för olika former av energi som kommer att underlätta detta. Följande är känt: 
+\begin{equation*}
+\rho = \rho_R + \rho_m + \rho_\Lambda \Leftrightarrow \rho = \frac{\rho_{R,0}}{a(t)^4}+\frac{\rho_{m,0}}{a(t)^3} + \rho_\Lambda
+\end{equation*}
+Med detta kan vi skriva om Friedmanns första ekvation enligt:
+\begin{equation}
+\frac{H^2}{H_0^2} = \Omega_{R} a^{-4} + \Omega_{m} a^{-3} + \Omega_\Lambda + \Omega_k a^{-2}
+\end{equation}
+Algebraisk omskrivning ger då att:
+\begin{equation*}
+\frac{\dot a}{a} = H_0\sqrt{\Omega_{R} a^{-4} + \Omega_{m} a^{-3} + \Omega_\Lambda + \Omega_k a^{-2}}
+\end{equation*}
+Om man då sedan multiplicerar med $a$ får man en separabel differentialekvation enligt:
+\begin{equation*}
+\dot a = H_0\sqrt{\Omega_{R} a^{-2} + \Omega_{m} a^{-1} + \Omega_\Lambda a^2 + \Omega_k}
+\end{equation*}
+Denna kommer då ge upphov till en integral. Denna kan man undersöka för att se hur skalfaktorn ser ut i olika skeden: 
+\begin{equation}
+tH_0 = \int_{0}^{\hat{a}} \frac{1}{\sqrt{\Omega_{R} a^{-2} + \Omega_{m} a^{-1} + \Omega_\Lambda a^2+ \Omega_k}} \; \; da
+\end{equation}
+Under olika epoker kan man göra antaganden som underlättar integralen och ger en uppskattning av skalfaktorns värde och proportionalitet. Exempelvis i ett universum där massa dominerar finner vi att majoriteten av energi är i form av massa. Då kan vi använda att $\Omega_m >> \Omega_R$ och att $\Omega_m >> \Omega_\Lambda$. Detta ger att alla faktorer utom $\Omega_m$ är försumbara, kan visas om man betraktar att summan av densitetskvoterna ska vara 1. Vi får då en förhållandevis enkel integral:
+\begin{equation*}
+tH_0 =\int_{0}^{\hat{a}}\frac{1}{\sqrt{\Omega_{m} a^{-1}}} \; da = \frac{2\sqrt{\Omega_{m}}}{3}\hat{a}^{3/2}
+\end{equation*}
+Detta ger slutligen den proportionalitet som skalfaktorn har i ett massdominerat universum.
+\begin{equation}
+a(t) \propto t^{2/3}
+\end{equation}
+Genom att mäta bland annat supernovor i galaxer långt borta kan vi mäta storlekarna av densitetskvoterna. Med moderna instrument har man funnit $\Omega_k\approx 0, \;\;\Omega_R\approx0,\;\; \Omega_M\approx0,32, \;\;\Omega_\Lambda\approx0,68$.
+
+
+\subsection*{Viktiga relationer}
+
+\begin{center}
+    \begin{tcolorbox}
+        $$\Omega_\Lambda + \Omega_M + \Omega_R + \Omega_k= 1$$
+        $$\rho_{cr} = \frac{3H_0^2}{8G\pi}$$
+        $$\Omega = \frac{\rho}{\rho_{cr}} $$
+        $$H^2 = \frac{8\pi G \rho}{3} - \frac{kc^2}{a(t)^2}$$
+        $$\frac{H^2}{H_0^2} = \Omega_{R} a^{-4} + \Omega_{m} a^{-3} + \Omega_\Lambda + \Omega_k a^{-2}$$
+    \end{tcolorbox}
+\end{center}
+
+\section{Uppgifter}
+\begin{enumerate}
+    \task Bestäm Hubblekonstantens ($H_0$) värde i SI-enheter. Vad är den enklaste uppskattningen för universums ålder?
+
+    \task Bestäm hur ett universum dominerat av strålning expanderar (d.v.s $\Omega_R >> \Omega_m \; \& \; \Omega_\Lambda$).
+
+    \task Bestäm hur mycket mindre universum var när det fanns lika mycket materia som strålning i universum. $\Omega_M=0,32, \, \Omega_R=8\cdot10^{-5}$
+
+    \task När rekombinationen (när alla elektroner parades med protoner) skedde var universums temperatur ca 3000 K. Under denna process emitterades även strålning från elektronen bindningsenergi i våglängden 912 Å (91,2 nm). Vad är dessa fotoners våglängd idag? Temperaturen idag är ca 2,7 K.
+
+    \task Melvin experimenterar på ett mjölkpaket ($m=1$ kg, $V=$ 1 l) och gör det till sitt egna universum. Han observerar att det expanderar med Hubblekonstanten $H_0=10^{-3} \si{\per\second}$. Vad kommer mjölkpaketets framtid att vara och vilken geometri har mjölkuniversumet?
+
+    \task Fusion av väteatomer till helium kräver ungefär att temperaturen är $T_0 \approx 10^9 $ K och att baryondensiteten är $\rho_{b,0} \approx 10^{-2} kg \cdot m^{-3}$, en baryon är en subatomärpartikel - proton, elektron m.m. Dagens baryondensitet är $\rho_{b} = 4.17 \cdot 10^{-28} kg \cdot m^{-3}$. Beräkna temperaturen för universums bakgrundsstrålning idag. 
+    
+    \task Visa att följande omskrivning av Friedmanns första ekvation stämmer, där $\Lambda = 3\frac{H_0^2}{c^2}\Omega_\Lambda$:
+    $$
+    \frac{H^2}{H_0^2} = \Omega_R \cdot a(t)^{-4} + \Omega_m \cdot a(t)^{-3} + \Omega_\Lambda
+    $$
+
+    \task (IOAA) Observations indicate that the expansion of the Universe is accelerating. Fluctuations of the cosmic microwave background favour a flat (Euclidean) geometry, in which the total mass density  (i.e. density of matter and equivalent mass density of all forms of energy) should be equal to the so-called critical density:
+    \\
+    $$\rho_{cr} =\frac{3H_0^2}{8\pi G}$$
+    \\
+    where $H_0$ is the present value of the Hubble constant. However, the total density of matter (luminous and dark) is estimated at
+    \\
+    $$\rho_{m,0} \approx 2.8 \cdot 10^{-27} kg \cdot m^{-3}$$
+    \\
+    To resolve this discrepancy, the standard cosmological model assumes that the Universe is filled with a mysterious ‘dark energy’ of constant energy density $E_\Lambda$. Determine the value of $E_\Lambda$ and calculate for which redshift in the past the energy density equivalent to matter was equal to the density of dark energy. Neglect the contribution of electromagnetic radiation.
+    
+\end{enumerate}

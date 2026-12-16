@@ -1,0 +1,324 @@
+\chapter{Statistik}
+\section{Dataanalys för IOAA}
+Inom astronomi och astrofysik behöver man kunna hantera stora mängder data. NASA uppskattade bland annat att James Webb Space Telescope (JWST) skulle producera 235 Gigabites varje dag. För att förstå vad denna data faktiskt betyder är dataanalys viktigt. Det är därför IOAA har en deltävling för denna gren som motsvarar en fjärdedel av den totala poängmängden. År 2023 var detta 150 poäng. Det är därför viktigt, om man avser att göra bra ifrån sig i tävlingen, att ha koll på grunderna för inom dataanalys och statistik. Mycket av informationen i detta kapitel är baserad på läroboken ``Sannolikhetsteori och statistikteori med tillämpningar'' av G. Blom et. al. och kursen Matematisk statistik, allmän kurs vid Lunds Tekniska Högskola HT2024, undervisad av Johan Lindström. 
+
+
+\subsection{Stokastiska variabler}
+För att förstå hur en variabel är fördelad är det viktigt att förstå vad en stokastisk variabel är. 
+\\\\
+\textit{En stokastisk variabel har en definationsmängd bestående av händelser och en värdemängd bestående av något utfall som associeras med en sekvens av händelser. Denna kan ha olika fördelningar där olika utfall har olika sannolikhet enligt fördelningen}
+\\\\
+För att detta ska illustreras bättre ska jag använda ett klassiskt exempel: tärningskast. Låt oss säga att vår stokastiska variabel $X$ motsvarar antalet jämna tal som slagits. Om vi då antar att man slår 5 kast får vi ett utfallsrum $X\in\{0, ... , 5 \}$ där antalet jämna tal varierar på denna mängd. Det betyder att variabeln $X$ är fördelad med någon fördelning. Vi kan bestämma denna fördelning till en binomialfördelning genom att betrakta sannolikheten att slå ett jämnt tal: $P(2,4,6) = 1/3$. Om vi betraktar alla möjliga sådana utfall, det vill säga möjliga kombinationer, kan vi bestämma sannolikheten för varje utfall. Detta kan göras med binomialsatsen. Dessa är diskreta händelser och varje utfall har därför en diskret sannolikhet som ges av dess fördelningsfunktion, $p_X(k)$ där $k$ är utfallet man vill ha sannolikheten för. Detta exempel kommer ha fördelningsfunktionen, $p = 1/3$ och $n=5$:
+$$
+p_X(k)=\binom{5}{k}(\frac{1}{3})^k(\frac{2}{3})^{5-k}
+$$
+Detta kan också skrivas $X \in Bin(5, 1/3)$. Vi kan nu beräkna sannolikheten för att få tre jämna på 5 kast:
+$$
+p_X(3) = \binom{5}{3}(\frac{1}{3})^3(\frac{2}{3})^2 = 0.1646
+$$
+Detta är bara ett exempel på en fördelning. Det finns många andra viktiga fördelningar med egenskaper som passar olika tillfällen. I regel kan man säga att diskreta händelser med en given sannolikhet där ett antal försök sker följer binomialfördelningen. Viktigt tillägg är att den totala sannolikheten för alla utfall alltid skall vara 1.
+\subsection{Kontinuerlig stokastisk variabel}
+Dessa är inte lika intuitiva som diskreta variabler, istället får man tänka sig att en stokastisk variabel $X$ har ett kontinuerligt utfallsrum. Det betyder att det i princip finns oändligt många utfall. Sannolikheten för ett unikt utfall blir därför svårt att beskriva. Istället använder man täthetsfunktionen för att beräkna sannolikheten att värdet för $X$ ligger mellan två olika värden. Täthetsfunktionen $f_X(x)$ följer förhållandet:
+$$
+P(-\infty<X<\infty) = \int_{-\infty}^{\infty}f_X(x)dx = 1
+$$
+Likt detta är sannolikheten att en kontinuerlig stokastisk variabel $X$ ligger mellan $a$ och $b$, om $X$ har täthetsfunktionen $f_X(x)$:
+$$
+P(a<X<b) = \int_{a}^{b}f_X(x)dx
+$$
+För att ge ett exempel på detta, anta att $X \in Exp(2)$. Detta betyder att $X$ är exponentialfördelat med täthetsfunktionen $f_X(x) = 2e^{-2x}, \; x\geqslant 0$ och $f_X(x) = 0,\; x<0$. Vi ska nu beräkna sannolikheten att $X<1$. 
+$$
+P(X<1) = \int_{0}^{1}2e^{-2x}dx = [-e^{-2x}]_0^1 = 1 -e^{-2} = 0.86466
+$$
+
+
+\section{Normalfördelningen och liknande}
+Det finns många olika kontinuerliga fördelningar som en stokastisk variabel kan följa, men den viktigaste i detta fall är normalfördelningen. Den har täthetsfunktionen:
+$$
+f_X(x) = \frac{1}{\sigma \sqrt{2\pi}}e^{-\frac{(x-\mu)^2}{2\sigma^2}}
+$$
+Eller för den standardiserade $N(0,1)$ normalfördelningen:
+$$
+f_X(x) = \frac{1}{ \sqrt{2\pi}}e^{-\frac{x^2}{2}}
+$$
+Där $\mu$ är normalfördelningens väntevärde, d.v.s det värde som $X$ förväntas anta - och det värde som för normalfördelningen motsvarar dess maximum. Standardavvikelsen är $\sigma$ och beskriver spridningen på datan. En normalfördelad variabel kan skrivas $X\in N(\mu, \sigma)$. För att bestämma sannolikheten för $X < a$ kan man beräkna följande.
+$$
+P(X<a) = \frac{1}{\sigma \sqrt{2\pi}} \int_{-\infty}^{a}e^{-\frac{(x-\mu)^2}{2\sigma^2}}
+$$
+Detta är ofta svårt eftersom funktionen man integrerar saknar primitiv funktion. Istället är det relevant att använda tabellvärden eller miniräknare. Det som är relevant för IOAA är kvantiler.
+\subsection{Kvantiler}
+En kvantil definieras som det $\lambda_\alpha$ som ger att:
+$$
+P(X<\lambda_\alpha) = 1 - \alpha
+$$
+Där $\alpha$ motsvarar den resterande arean under kurvan. Om $\alpha = 0.05$ betyder det att sannolikheten att $X<\lambda_\alpha$ är 95\%. 
+\\\\
+Här kan det vara värt att beskriva några av normalfördelningens egenskaper för kvantiler. Enhetsnormalfördelningen, alltså $X \in N(0, 1)$ har en funktion som kallas phi-funktionen som beskrivs som följande:
+\begin{align*}
+    \Phi (x) &= P(X < x), \; X \in N(0,1) \\
+    \Phi (-x) &= 1 - \Phi(x) 
+\end{align*}
+Detta är relevant för kvantiler. Om vi vill finna två $\lambda$ sådant att att sannolikheterna i båda svansarna är lika stor räcker det med att finna $\lambda_\alpha$ eftersom den negativa kvantilen på andra sidan då kommer vara $-\lambda_\alpha$ vilket kan ses i följande figur.
+\\\\
+\begin{center}
+    \begin{tikzpicture}
+    \begin{axis}[
+        no markers, 
+        domain=-4:4, 
+        samples=100,
+        axis lines*=center,
+        xlabel=$x$, ylabel={$f_X(x)$},
+        xtick={},
+        ytick=\empty,
+        enlargelimits=false, 
+        clip=false, 
+        axis on top,
+        grid = major,
+        height=6cm, 
+        width=12cm
+    ]
+    \addplot [thick, blue] {exp(-x^2/2)/sqrt(2*pi)};
+    \addplot[dashed, red] coordinates {(-2.5,0) (-2.5,{exp(-2.5^2/2)/sqrt(2*pi)})};
+    \addplot[dashed, red] coordinates {(2.5,0) (2.5,{exp(-2.5^2/2)/sqrt(2*pi)})};
+    \node[anchor=north east] at (axis cs:-2.1,0) {$-\lambda_\alpha$};
+    \node[anchor=north west] at (axis cs:2.4,0) {$\lambda_\alpha$};
+    \node[anchor=north] at (axis cs:0,0) {$0$};
+    \end{axis}
+\end{tikzpicture}
+\end{center}
+Normalfördelade variabler är alla på samma form och kan därför normeras. Låt $Y \in N(\mu, \sigma)$, för att kunna använda phi-funktionen på denna kan vi först inse att $Y = \sigma X + \mu, \; X\in N(0,1)$, d.v.s väntevärdet är förskjutet $\mu$ och spridningen är $\sigma$ bredare. Om man då vill finna $P(y_1<Y < y_2)$ kan detta beräknas.
+$$
+P(y_1<Y < y_2) \iff P(y_1 < \sigma X + \mu < y_2) \iff P(\frac{y_1 - \mu}{\sigma} < X < \frac{y_2 - \mu}{\sigma}) =\Phi(\frac{y_2 - \mu}{\sigma}) -\Phi(\frac{y_1 - \mu}{\sigma})
+$$
+Detta betyder att man kan normera normalfördelade variabler på detta sätt. Detta kommer användas vid intervall.
+
+\subsection{Skattningar av $\mu$ och $\sigma$}
+En skattning är det uppskattade värdet av en variabel baserad på uppmätt data. Man är ute efter den bästa skattningen för en given variabel. För att få denna kan man använda sig av minsta kvadratmetoden (MK) eller Most Likely metoden (ML). ML kommer inte diskuteras men en grundläggande beskrivning av MK för linjär regression kommer diskuteras. 
+\\\\
+Om data väljs slumpmässigt ur något som antas vara normalfördelat kommer summan också vara normalfördelad. Summor av många jämnt fördelade variabler är enligt en sats som kallas Centrala gränsvärdessatsen också normalfördelade då antalet summerade variabler blir stort. Väsentligen vad detta betyder är att medelvärdet för de dataset vi kommer stöta på också är normalfördelade, eller kan uppskattas som normalfördelade (binomialfördelningen kan bland annat approximeras som normalfördelad under vissa omständigheter). För att veta hur sin normalfördelning ser ut vill man ta reda på väntevärdet och standardavvikelsen. Följande räkningar är kursiva men kan vara intressanta om man är intresserad.
+\\\\
+\begin{center}
+    \begin{tcolorbox}
+Antagandet här är att varje $X_i \in N(\mu,\sigma)$, man använder också några regler för att räkna på väntevärden och varians i linjärkombinationer. $E(aX+bY) = aE(X)+bE(Y)$ och $V(aX + bY) = a^2V(X) + b^2V(Y)$. 
+$$
+E(\overline{x})=E\left( \frac{1}{n}\sum_{i=1}^n  X_i\right) = \frac{1}{n}\sum_{i=1}^n  E(X_i) = \frac{n\mu}{n} = \mu
+$$
+Variansen kan beräknas enligt följande, standardavvikelsen är roten ur variansen. Det finns en term som kallas kovariansen med i en sådan räkning men om variablerna antas oberoende så är denna 0.
+$$
+V(\overline{x})=V\left( \frac{1}{n}\sum_{i=1}^n  X_i\right) = \frac{1}{n^2}\sum_{i=1}^n  V(X_i) = \frac{n\sigma^2}{n^2} = \frac{\sigma^2}{n}
+$$
+Detta ger oss standardavvikelsen $\frac{\sigma}{\sqrt{n}}$.
+    \end{tcolorbox}
+\end{center}
+Den skattning av väntevärdet som är bäst är medelvärdet av data. \textbf{Skattningar kommer att betecknas med * framöver}. Det ger oss $\mu^* = \overline{x}$. Denna stokastiska variabel kommer då att vara normalfördelad enligt $\overline{X} \in (\mu, \frac{\sigma}{\sqrt{n}})$. Detta gäller då $\sigma$ är känt. Om denna inte är det måste denna också skattas. Den optimala skattningen för $\sigma$ brukar först härledas för $\sigma^2$ och kallas $s^2$.
+$$
+(\sigma^2)^* = s^2 = \frac{1}{n-1}\sum_{i=1}^n(x_i-\overline{x})^2
+$$
+Detta ger oss då skattningen av $\sigma$, $s = \sqrt{\frac{1}{n-1}\sum_{i=1}^n(x_i-\overline{x})^2}$. Den standardavvikelse man då får för medelvärdet $\overline{X}$ är $\frac{s}{\sqrt{n}}$.
+
+\subsection{Intervallskattning}
+Vid skattning av det sanna väntevärdet kan man anta att skattningen ligger någonstans innanför ett intervall. Intervallet man väljer ger säkerheten på intervallskattningen. Om man vill ha en tvåsidig skattning av konfidensgrad $\alpha$, d.v.s att sannolikheten att det verkliga väntevärdet ligger innanför intervallet är $\alpha$, tar man en kvantil $\lambda_{\frac{\alpha}{2}}$ som gör att sannolikheten för att en variabel ligger på intervallet är $\alpha$. Man kan då skapa ett intervall för $\overline{X}$. Om $\mu$ är det sanna väntevärdet.
+$$
+\mu -\lambda_{\frac{\alpha}{2}}\frac{\sigma}{\sqrt{n}} < \overline{X}<\mu +\lambda_{\frac{\alpha}{2}}\frac{\sigma}{\sqrt{n}}
+$$
+Här har man dessutom relationen för sannolikheten:
+$$
+P(\mu -\lambda_{\frac{\alpha}{2}}\frac{\sigma}{\sqrt{n}} < \overline{X}<\mu +\lambda_{\frac{\alpha}{2}}\frac{\sigma}{\sqrt{n}}) = 1 - \alpha
+$$
+Om man nu flyttar om sådant att $\overline{X}$ och $\mu$ byter plats förändras inte utseendet. Detta kan göras bland annat genom att betrakta fallen av < eller > individuellt och sedan flytta över variablerna och multiplicera med $-1$. 
+$$
+\overline{X} -\lambda_{\frac{\alpha}{2}}\frac{\sigma}{\sqrt{n}} < \mu<\overline{X} +\lambda_{\frac{\alpha}{2}}\frac{\sigma}{\sqrt{n}}
+$$
+Vi har nu skapat ett intervall för det sanna värdet för väntevärdet. Sannolikheten att detta värde ligger på intervallet är då som tidigare nämnt $\alpha$. Intervallet ges:
+$$
+I_\mu = [\overline{x} -\lambda_{\frac{\alpha}{2}}\frac{\sigma}{\sqrt{n}}, \overline{x} +\lambda_{\frac{\alpha}{2}}\frac{\sigma}{\sqrt{n}}] 
+$$
+Detta gäller då vi har ett känt $\sigma$. Om man behöver skatta denna får man inte längre en normalfördelad variabel, utan snarare än så kallad Student-t fördelad variabel. Denna går mot att vara normalfördelad för stora dataset, men åtminstone för n<100 bör man inte göra denna uppskattning. Följande räkning kommer vara kursiv men visar väsentligen bara varför detta stämmer.
+\begin{center}
+    \begin{tcolorbox}
+        Detta kan ses som överkurs även för vissa introduktionskurser till statistik på universitetet så rekommenderas endast vid specialintresse.
+        \\\\
+        Låt kvadratsumman Q vara $Q = \sum_{i=1}^n(X_i-\overline{X})^2$. Vi ska först visa att en kvadratsumma är $\chi^2$-fördelad. Låt $Y = (\frac{X}{\sigma})^2, \; X\in N(0, \sigma)$.
+        $$
+        P(Y<y) = P(-\sqrt{y}<\frac{X}{\sigma} <\sqrt{y})= \Phi(\sqrt{y}) - (\Phi(-\sqrt{y})) = 2 \Phi(\sqrt{y})-1
+        $$
+        Detta ger oss fördelnings funktionen för Y, d.v.s $F_Y(y_1)=\int_{-\infty}^{y_1}f_Y(y)dy$. Målet är att visa att Y har samma täthetsfördelning som $\chi^2$ fördelningen genom att derivera denna. 
+        $$
+        \frac{d(2\Phi(\sqrt{y})-1)}{dy} = \frac{2}{2\sqrt{2\pi y}}e^{-\frac{y}{2}} = \{ n=1\} = \frac{1}{2\Gamma(\frac{1}{2})}\cdot\sqrt{
+        \frac{2}{y}}e^{-\frac{y}{2}}
+        $$
+        Detta visar att $Y$ är $\chi^2$-fördelat. En summa av sådana variabler skulle därför också bli $\chi^2$ fördelad, vilket kan visas med mer avancerad matematik. Här kan man då ta med sig att $Q \in \chi^2(n-1)$. 
+        \\\\
+        Om vi nu betraktar normeringen av skattningen av väntevärdet i förhållande till det sanna värdet. $\overline{X} = \mu + \lambda_{\alpha/2}\frac{s}{\sqrt{n}}$ gäller vid normering att man får $\frac{\overline{X}- \mu}{(\frac{s}{\sqrt{n}})}$. Eftersom $s$ är skattad kommer denna inte längre vara normalfördelad. Om man introducerar en ny stokastisk variabel $T$ får man:
+        $$
+        T = \frac{\overline{X}- \mu}{(\frac{s}{\sqrt{n}})}
+        $$
+        Om man sedan betraktar att varje $X_i = \mu + \sigma \xi_i$, där $\xi_i \in N(0,1)$, får man att $\overline{X} = \mu + \sigma \overline{\xi}$ får man att varje $X_i - \overline{X} = \sigma(\xi_i - \overline{\xi})$. Detta ger då med expansion av s, byter även ut $\overline{X}$ mot dess expanderade form:
+        $$
+        T = \frac{\sigma \overline{\xi}}{\sqrt{\frac{1}{n-1}\sum_{i=1}^{n}\sigma^2(\xi_i-\overline{\xi})^2}/\sqrt{n}} = \frac{ \overline{\xi}}{\sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(\xi_i-\overline{\xi})^2}/\sqrt{n}}
+        $$
+        Väsentligen kan en normalfördelad variabel genom en $\chi^2$-fördelad variabel sägas vara t-fördelat. Hela beviset kan finnas i slutet av detta kapitel.
+    \end{tcolorbox}
+\end{center}
+I fallet där man behöver skatta $\sigma$ bör man istället använda kvantilen man får från t-fördelningen. Detta görs genom miniräknare eller tabell, vissa kan man ungefär memorera. Fördelningen har också frihetsgrader motsvarande $n-\#skattade\; variabler$. sådant att kvantilen för ett tvåsidigt intervall blir, för en skattad variabel i väntevärdet, $t_{\alpha/2}(n-1)$. Detta ger att man får intervallet för väntevärdet vid skattad standardavvikelse till:
+$$
+I_\mu = [\overline{x} -t_{\alpha/2}(n-1)\frac{s}{\sqrt{n}},\; \overline{x} +t_{\alpha/2}(n-1)\frac{s}{\sqrt{n}}]
+$$
+Detta är typen av intervall man kommer stöta på om man får dataset utan givna standardavvikelser, vilket ofta är fallet på IOAA. 
+
+
+\section{Linjär regression och osäkerhetsintervall}
+För att skapa en modell baserad på data kan man använda linjär regression för att skatta parametervärden för koefficienter för olika förklarande variabler. Enkel linjär regression är grundad i att skatta $\alpha$ \& $\beta$ sådant att väntevärdet för data hamnar på den linjära skattningen.
+\begin{equation}
+    y_i = \alpha + \beta x_i + \epsilon_i
+\end{equation}
+\begin{equation}
+    y = \alpha^* + \beta^* x
+\end{equation}
+Ekv. 1 motsvarar den oskattade datapunkten och Ekv.2 motsvarar det skattade linjära sambandet. y kommer vara det man vill mäta och x den förklarande variabeln, t.ex om man har en sträcka som beror av tiden man färdats, då är tiden den förklarande variabeln och hastigheten $\beta^*$ och $\alpha^*$ startpunkten. Om den linjära regressionen har givit bra skattningar, förväntar man sig att residualen, $\epsilon_i$, ska vara slumpmässig och därför normalfördelad. Det betyder egentligen att man förväntar sig slumpfel i mätningar, vilket inte motsvarar systematiska fel. Han väntar sig alltså att $\epsilon \in N(0,\sigma)$. Har man normalfördelning kring annan variabel här kan det visa på ett systematiskt fel. Felintervall ska nu beskrivas. För att bestämma väntevärden för $\beta$ och $\alpha$ kan man använda sig att lineär algebra. Om man inte känner sig bekväm med detta kan man även dra en linje som är välanpassad till datapunkterna. Skattningen för interceptet och för lutningen på linjen 
+\begin{center}
+    \begin{tcolorbox}
+    Väntevärden ges av minsta kvadratmetoden. Vad den gör är i princip en ortogonal projektion av en datapunkt på det rum som den linjära anpassningen spänner upp sådant att man i sin modell kommer så nära alla punkter som möjligt. 
+    $$
+    \mathbf{V^*} = \mathbf{(X^{T}X)^{-1}X^{T}y}
+    $$
+    Här består $\mathbf{V^*}$ av de skattade värdena för varje punkt.
+    
+    Beräkning av variansen för det skattade värdet på linjen kan göras för att finna spridningen.
+    $$
+    V(y_0)=V(\alpha^* + \beta^* x_0) = V(\alpha^*) +x^2_0V(\beta^*)
+    $$
+    Väntevätdet för linjen kommer att vara just $y_0$.
+    \end{tcolorbox}
+\end{center}
+
+
+\subsection{Linjärisering av data och intervall}
+För att kunna finna konstanter som man uppskattar är det ibland bra att linjärisera datan för att effektivt kunna plotta och skatta värden på konstanter. Under IOAA förekommer ofta icke-linjär data, denna är svårare att finna relationer för om man inte linjäriserar.
+
+\subsubsection{Linjärisering av data}
+Om data förekommer på någon form där relationen går att linjäriser bör man göra detta under IOAA. Målet är att få något icke-linjärt på linjär form. Några exempel följer.
+$$
+Cx^k = R \longrightarrow \ln{C} + k \ln{x} = \ln{R}
+$$
+Här har man data för $x$ och dessutom svarande värde för funktionen som plottas. Detta ger att man nu endast kan kolla på lutningen av linjen $k$ och skärningspunkten $C$ för att finna konstanterna i relationen. Andra linjäriseringar kan göras om man skulle ha små vinklar mellan två punkter, i t.ex en svängning.
+$$
+K \sin{\alpha} \approx K\tan{\alpha} \approx K\alpha, \; \alpha <<1 
+$$
+
+\subsubsection{Intervall för transformationer}
+En intervallskattning med signifikansgraden $\alpha$ kan transformeras till ett intervall för den transformerade variabeln givet att $g:y \longrightarrow g(y)$.
+$$
+I_{y} = [y_1, y_2]
+$$
+Det transformerade intervallet ges genom att utvärdera $g(y)$ i punkterna $y_1$ och $y_2$. 
+$$
+I_{g(y)} = [g(y_1), g(y_2)]
+$$
+
+\subsubsection{Exempel}
+Antag att man har data givna.
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Tid (yr) & 1.83 & 4.43 & 8.3 & 12.4\\
+\hline
+Avstånd (AU) & 1.58 & 2.64 & 4.12 & 5.41\\
+\hline
+\end{tabular}
+\caption{A table with three values}
+\label{tab:three-values}
+\end{table}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{6. Statistik/AOSTAT.png}
+    \caption{Datapunkterna i tabellen, avstånd beroende av tid}
+    \label{fig:enter-label}
+\end{figure}
+Här kan man gissa att sambandet inte är linjärt och därför bör man logaritmera alla datapunkterna för att finna konstanten som beskriver relationen.
+$$
+\ln{a}=c\ln{T}
+$$
+Då får datan ett linjärt utseende.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{6. Statistik/AOSTATLOG.png}
+    \caption{Logaritmerade värden för datapunkterna}
+    \label{fig:enter-label}
+\end{figure}
+
+KOMMER MER.
+
+% section{Exempel från IOAA}
+
+\section{Bevis och Kursivt material}
+\subsection{T-fördelningen}
+Här kan det vara värt att ge täthetsfunktionen för $\chi^2$-fördelningen först för att se vad vi har att jobba med. Vi har även en $N(0,1)$ fördelad variabel i täljaren till vår stokastiska variabel. Bevised följer delvis det som finns på hemsidan statproofbook (Januari 2025). 
+$$
+f_{\chi^2}(x) = \frac{x^{f/2-1}}{2^{f/2}\Gamma(f/2)}e^{-x/2},\; x\geq 0
+$$
+Frihetsgraden $f$ motsvarar oftast $n- \#skattade\;variabler$. Gammafunktionen är också värd att skriva ut:
+$$
+\Gamma(p) = \int_0^\infty x^{p-1}e^{-p} 
+\; dp$$
+Den har även fördelningsfunktionen:
+$$
+f_\Gamma(x)= \frac{b^a}{\Gamma (a)}x^{a-1}e^{-bx}, \; X\in Gam(a,b) 
+$$
+För beviset kan man inledningsvis säga att man är ute efter att visa att en variabel $T$ har samma täthetsfunktion som t-fördelningen, eller helt enkelt visa vad denna har för fördelningsfunktion. Vi hade tidigare att:
+$$
+T = \frac{ \overline{\xi}}{\sqrt{\frac{1}{n-1}\sum_{i=1}^{n}(\xi_i-\overline{\xi})^2}/\sqrt{n}}
+$$
+Om man skriver om detta sådant att de olika fördelade variablerna ses som en ny stokastisk variabel kan man skriva:
+\[
+\begin{cases} 
+T = \Psi \sqrt{\frac{n}{\Xi}} \\
+W = \Xi
+\end{cases}
+\]
+Detta ger för omskrivning sådant att man får $\Psi$ och $\Xi$.
+\[
+\begin{cases} 
+\Psi = T \sqrt{\frac{\Xi}{n}} \\
+\Xi = W
+\end{cases}
+\]
+Dessa variabler antas oberoende av varandra, vilket ger att deras kombinerade täthetsfunktion kan seppareras.
+\begin{align*}
+    f_{\Psi\Xi}(\psi,\xi)=f_\Psi(\psi)f_\Xi(\xi)\left|\frac{\partial (\Psi,\Xi)}{\partial(T,W)}\right| &= \{Variabelbyte \; tillbaka \; till \; ursprungsvariablerna \} = \\
+    &= f_T(t)f_W(w)
+\end{align*}
+Här ger variabelbytet att man behöver använda funktionaldeterminanten för variablerna. Funktionaldeterminanten är:
+$$
+\left|\frac{\partial (\Psi,\Xi)}{\partial(T,W)}\right| = \sqrt{\frac{\Xi}{n}}
+$$
+Fördelningsfunktionerna för $\Psi$ \& $\Xi$ är $N(0,1)$ respekktive $\chi^2(n)$. Med den totala täthetsfunktionen kan man nu bestämma:
+$$
+f_\Psi(t\sqrt{\frac{w}{n}})f_\Xi(w)\sqrt{\frac{w}{n}} = f_{\chi^2}(x) = \frac{1}{\sqrt{2\pi}}e^{-\frac{t^2w}{2n}}\frac{w^{n/2-1}}{2^{n/2}\Gamma(n/2)}e^{-w/2}\sqrt{\frac{w}{n}}
+$$
+Nu kan man finna den marginella täthetsfunktionen för $T$ genom att integrera med avseende på $w$ från $0$ till $\infty$ i detta fall. Detta betyder väsentligen att man får tillbaka sannolikheten endast för $t$ för alla möjliga $w$. 
+\begin{align*}
+    f_T(t)&=\int_{0}^{\infty}\frac{1}{\sqrt{2\pi}}e^{-\frac{t^2w}{2n}}\frac{w^{n/2-1}}{2^{n/2}\Gamma(n/2)}e^{-w/2}\sqrt{\frac{w}{n}}\; dw \\
+    &=\frac{1}{2^{n/2}\Gamma(n/2)\sqrt{2\pi n}}\int_0^\infty e^{-\frac{w}{2}(\frac{t^2}{n}+1)}w^{\frac{n-1}{2}}\; dw \\
+    &=\begin{cases}
+        p = \frac{1}{2}(\frac{t^2}{n}+1)\\
+        q = \frac{n+1}{2}
+    \end{cases}
+\\    &= \frac{1}{2^{n/2}\Gamma(n/2)\sqrt{2\pi n}}\int_0^\infty e^{-wp}w^{q-1} \; dw\\
+&= \frac{1}{2^{n/2}\Gamma(n/2)\sqrt{2\pi n}} \frac{\Gamma (q)}{p^q}\int_0^\infty\frac{p^q}{\Gamma (q)} e^{-wp}w^{q-1} \; dw
+\end{align*}
+För en variabel som är $W \in Gam(q,p)$ kommer den totala sannolikheten vara 1 om man integrerar från $0$ till $\infty$ eftersom sannolikheten att man får något i utfallsrummet är 1. Det ger:
+$$
+\int_0^\infty\frac{p^q}{\Gamma (q)} e^{-wp}w^{q-1} \; dw = 1
+$$
+Det ger då omskrivet tillbaka till orginalvariabler:
+$$
+f_T(t) = \frac{1}{2^{n/2}\Gamma(n/2)\sqrt{2\pi n}} \frac{\Gamma (\frac{n+1}{2})}{(\frac{1}{2}(\frac{t^2}{n}+1))^{\frac{n+1}{2}}} = \frac{\Gamma (\frac{n+1}{2})}{2^{n/2}\Gamma(n/2)\sqrt{2\pi n}}(\frac{1}{2}(\frac{t^2}{n}+1))^{-\frac{n+1}{2}}
+$$
+Med ytterligare förenklingar, tvåpotenserna tas ut om man hanterar $\frac{1}{2}$ termen och dess potens. Då får man slutligen:
+$$
+f_T(t) = \frac{\Gamma (\frac{n+1}{2})}{\Gamma(n/2)\sqrt{\pi n}}(
+\frac{t^2}{n}+1)^{-\frac{n+1}{2}}
+$$
+Detta är t-fördelningens täthetsfunktion. 

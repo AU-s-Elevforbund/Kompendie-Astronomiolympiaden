@@ -1,0 +1,355 @@
+
+\chapter{Banmekanik}
+\section{Keplers lagar}
+Före Newton fanns en skäggig gubbe som hette Johannes Kepler. Han tittade på planeterna och fann 3 samband som beskrev deras rörelse över himmeln. Dessa reviderades sedan av Newton till att gälla allmänt för alla himlakroppar och är nu grunden till hur vi beräknar omloppsbanor.
+\subsection{Keplers första lag}
+\begin{center}
+     ''Planetbanorna är ellipser med stjärnan i den ena brännpunkten.'' \\ - Wikipedia
+\end{center}
+Mer allmänt: två objekt som påverkar varandra gravitationellt kommer åka i omloppsbanor kring deras gemensamma masscentrum. Dessa banor kommer vara ellipser med masscentrumet i en av brännpunkterna. 
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+
+% Parameters for the ellipse
+\def\a{3} % Semi-major axis
+\def\b{2} % Semi-minor axis
+\def\c{sqrt(\a^2-\b^2)} % Distance from center to foci
+
+% Draw the ellipse
+\draw[thick] (0,0) ellipse ({\a} and {\b});
+
+% Draw and label the focal points
+\draw[fill=black] ({\c},0) circle (0.1cm) node[below right] {$F_1$};
+\draw[fill=black] ({-\c},0) circle (0.1cm) node[above left] {$F_2$};
+
+% Add the axes
+\draw[->] (-\a-1,0) -- (\a+1,0);  % x-axis
+\draw[->] (0,-\b-0.5) -- (0,\b+0.5); % y-axis
+
+
+% Label the semi-major axis (a) on the x-axis
+\draw[<->, thick] (0,-0.3) -- (-\a,-0.3) node[midway, below] {$a$};
+
+% Label the semi-minor axis (b) on the y-axis
+\draw[<->, thick] (-0.3,0) -- (-0.3,\b) node[midway, left] {$b$};
+
+% Label the focal distance (c) on the x-axis
+\draw[<->, thick, dashed] (0,0.3) -- ({\c},0.3) node[midway, above] {$c$};
+
+\end{tikzpicture}
+    \caption{hur brännpunkter och axlar ser ut i en ellips. Den mest användbara att komma ihåg är halva storaxeln $a$ (semimajor axis).}
+    \label{fig:enter-label}
+\end{figure}
+\noindent Ellipsen definieras av $a$, $b$ och $c$. $a$, eller \textbf{halva storaxeln}, är den som används oftast. Ofta beskriver man ellipser med dess \textbf{excentricitet} $e$ som ett mått på hur avlång den är. Detta beräknas som
+\begin{equation}
+    e = \frac{c}{a} = \sqrt{1-\frac{b^2}{a^2}}.
+\end{equation}
+Utifrån denna definition kan vi finna uttryck för objektets närmaste (\textbf{periapsis}) och avlägsnaste (\textbf{apoapsis}) punkt till masscentrumet enligt
+\begin{equation}
+    r_A = a(1+e), \,\,\, r_P = a(1-e).
+\end{equation}
+
+\subsection{Keplers andra lag}
+Keplers andra lag används lite mer sällan men kommer från att rörelsemängdsmomentet (rörelsemängd för rotation) måste vara konstant. Detta gör att ett objekt i en omloppsbana kommer svepa lika stora area under en fast tid oavsett var i banan den börjar. 
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+
+% Parameters for the ellipse
+\def\a{3} % Semi-major axis
+\def\b{2} % Semi-minor axis
+\def\c{sqrt(\a^2-\b^2)} % Distance from center to foci
+
+% Points on the ellipse boundary
+\coordinate (P1) at ({\a*cos(330)},{\b*sin(330)});
+\coordinate (P2) at ({\a*cos(360)},{\b*sin(360)});
+
+% Fill the area between the focus and the two points
+\fill[blue!20,opacity=0.8] ({-\c},0) -- (P1) arc[start angle=330, end angle=360, x radius=\a, y radius=\b] -- cycle;
+
+% Points on the ellipse boundary
+\coordinate (P3) at ({\a*cos(120)},{\b*sin(120)});
+\coordinate (P4) at ({\a*cos(200)},{\b*sin(200)});
+
+% Fill the area between the focus and the two points
+\fill[blue!20,opacity=0.8] ({-\c},0) -- (P3) arc[start angle=120, end angle=200, x radius=\a, y radius=\b] -- cycle;
+
+% Draw the radius vectors
+\draw[thick] ({-\c},0) -- (P1) node[midway, above right] {};
+\draw[thick] ({-\c},0) -- (P2) node[midway, above left] {};
+
+% Draw the radius vectors
+\draw[thick] ({-\c},0) -- (P3) node[midway, above right] {};
+\draw[thick] ({-\c},0) -- (P4) node[midway, above left] {};
+
+
+% Draw the Sun inside the circle with radius 0.1cm
+\draw[thick, fill=white] ({-\c},0) circle (0.12cm);
+\draw[thick, fill=black] ({-\c},0) circle (0.02cm);
+
+% Label areas
+\node[below] at (1.5,-0.1) {$A_1$};
+\node[above] at (-2.5,0.1) {$A_2$};
+
+% Draw the ellipse
+\draw[thick] (0,0) ellipse ({\a} and {\b});
+
+\end{tikzpicture}
+    \caption{Areorna som sveps kommer vara lika stora om tiden är lika stor, $A_1=A_2$.}
+    \label{fig: Kepler II}
+\end{figure}
+\noindent För er som har koll på lineär algebra betyder detta att om du konstruerar en vektor från masscentrumet till planeten, $\mathbf{r}$, och en hastighetsvektor för planeten, $\mathbf{v}$ kommer
+\begin{equation}
+    \mathbf{r} \times m\mathbf{v} = \mathbf{L} = \text{Konstant}.
+\end{equation}
+Detta har stora implikationer framöver och kommer användas i härledningen av omloppshastigheter.
+
+\subsection{Keplers tredje lag}
+Antagligen den mest användbara av de 3 lagarna och en som är bra att kunna utantill. Den kommer från centralrörelse i mekaniken och ser ut såhär
+\begin{equation}
+    T^2 = \frac{4\pi^2}{G(m_1+m_2)}(a_1+a_2)^3
+\end{equation}
+där $T$ är omloppstiden, $a_1$ och $a_2$ är de respektive halva storaxlarna och $m_1$, $m_2$  massorna. 
+
+\section{Banenergi}
+Ett sätt att prata om omloppsbanor är med begreppet \textbf{banenergi}. Vi definierar energin i en omloppsbana som summan av den kinetiska och potentiella energin för objektet i varje punkt, detta måste vara konstant i hela omloppsbanan. Kinetisk energi är enkelt, men potentiell energi kanske ni inte har sett tidigare. Genom definitionen för arbete finner vi
+\begin{equation*}
+    \Delta E_p = \int_{r_1} ^{r_2} F_g ds
+\end{equation*}
+som energiskillnaden mellan $r_1$ och $r_2$. Vi definierar nollpunkten för potentiell energi till oändligt långt borta (där $F_g = 0$) vilket ger oss
+\begin{equation}
+    E_p = \int_\infty ^r G\frac{Mm}{s^2} ds = -G\frac{Mm}{r}.
+\end{equation}
+Notera att potentiell energi är negativ enligt vår definition. Den totala energin blir då
+\begin{equation}
+    E = E_k + E_p = \frac{mv^2}{2} - G\frac{Mm}{r}.
+\end{equation}
+Vi kan nu studera tre fall beroende på energin. Om $E < 0$ betyder det att den potentiella "energiskulden" är större än den kinetiska energin. Detta motsvarar att objektet är bunden i en elliptisk omloppsbana. 
+\\\\
+Om $E > 0$ betyder det att den kinetiska energin kan övervinna potentialen. Om man låter objektet försvinna ut mot oändligheten kommer den ha kinetisk energi kvar och därför fortsätta åka utåt. Detta motsvarar en bana i form av en hyperbel. 
+\\\\
+Om $E = 0$ har objektet exakt energin som krävs för att fly potentialen. Alltså kan man säga att den kommer sakta ner desto längre ut den åker men aldrig helt stanna. Detta motsvarar en parabel. Från energin kan vi se att hastigheten för $E=0$ måste vara exakt
+\begin{equation}
+    v_{flykt} = \sqrt{\frac{2GM}{R}}.
+\end{equation}
+Denna hastighet kallas för \textbf{flykthastigheten} och är exakt den hastighet som krävs för att fly ett objekt och inte falla in igen. I en parabel kommer objektet att ha flykthastigheten i varje punkt.
+\begin{figure}
+    \centering
+    \begin{tikzpicture}
+    % Ellipse
+    \draw[thick] (-5,0) ellipse (2 and 1.5);
+    
+    \draw[thick, fill=white] (-4,0) circle (0.12cm);
+    \draw[thick, fill=black] (-4,0) circle (0.02cm);
+
+    \node[below] at (-5,-1.5) {$E < 0$};
+
+    % Parabola
+    \draw[thick, domain=-1.7:1.7, smooth, samples=100] 
+  plot (\x, {\x*\x-1});
+  
+    \draw[thick, fill=white] (0,0) circle (0.12cm);
+    \draw[thick, fill=black] (0,0) circle (0.02cm);
+
+    \node[below] at (0,-1.5) {$E = 0$};
+    
+    % Hyperbola
+    \draw[thick, domain=-1.5:1.5, smooth, samples=100] 
+  plot ({sinh(\x)+5}, {2*cosh(\x)-3});
+
+    \draw[thick, fill=white] (5,0) circle (0.12cm);
+    \draw[thick, fill=black] (5,0) circle (0.02cm);
+
+    \node[below] at (5,-1.5) {$E > 0$};
+\end{tikzpicture}
+    \caption{De tre energifallen för omloppsbanor: elliptiska, paraboliska och hyperboliska.}
+    \label{fig:enter-label}
+\end{figure}
+Man kan förlänga definitionen för excentricitet $e$ till parabler och hyperbler också. För ellipser är $0 \leq e < 1$, för parabler är $e=1$ och för hyperbler är $e > 1$.
+
+\subsection{Schwarzschildradien}
+Svarta hål är vanligtvis otroligt jobbiga på alla vis, speciellt att faktiskt räkna på men som ett sammanträffande kan man använda sig av klassisk mekanik för att räkna ut deras radie. Schwarzschildradien är radien av händelsehorisonten och kännetecknas av att ljus aldrig kan lämna om det kommer närmre singulariteten. Alltså kan vi se det som att fly skulle kräva en hastighet större än ljushastigheten. Detta vet vi ju hur man räknar på, vi kan sätta $v_{flykt}$ till $c$:
+\begin{equation}
+    c = \sqrt{\frac{2GM}{R}} \Rightarrow R = \frac{2GM}{c^2}
+\end{equation}
+
+\section{Omloppshastighet}
+Vi kommer kolla på banhastigheten i en bunden elliptisk bana. Vi definierar apoapsis, $r_a$, till punkten längst från masscentrum och periapsis, $r_p$, till punkten närmast. Eftersom hastigheten är vinkelrät mot riktningen till centrum här säger Keplers andra lag att
+\begin{equation*}
+    r_a \cdot v_a = r_p \cdot v_p
+\end{equation*}
+där $v_a,v_p$ är hastigheterna i $r_a,r_p$. Med energibevarande
+\begin{equation*}
+    \frac{mv_a^2}{2} - G\frac{Mm}{r_a} = \frac{mv_p^2}{2} - G\frac{Mm}{r_p}
+\end{equation*}
+och att $r_a + r_p = 2a$ går det att härleda den totala energin för en elliptisk omloppsbana till
+\begin{equation}
+    E = -G\frac{Mm}{2a}.
+\end{equation}
+Utifrån detta sätter vi 
+\begin{equation}
+    -G\frac{Mm}{2a} =  \frac{mv^2}{2} - G\frac{Mm}{r} \iff v^2 = GM\left(\frac{2}{r}-\frac{1}{a}\right).
+    \label{vis-viva}
+\end{equation}
+Denna ekvationen kallas \textbf{vis-viva ekvationen} och är otroligt viktig i alla beräkningar av omloppshastigheter. I specialfallet då $a = r$ i alla punkter (alltså en cirkulär omloppsbana) kan formeln reduceras till 
+\begin{equation}
+    v^2 = GM\left(\frac{2}{r}-\frac{1}{r}\right) = \frac{GM}{r},
+    \label{Hastighet cirkel}
+\end{equation}
+vilket är samma resultat som vi får om vi räknar utifrån Keplers tredje lag eller centripetalaccelerationen. I en ellips kan vi även finna hastigheten i apoapsis och periapsis utifrån excentriciteten till
+\begin{equation}
+    v_A=\sqrt{\frac{GM}{a}}\sqrt{\frac{1-e}{1+e}}, \,\,\, v_P=\sqrt{\frac{GM}{a}}\sqrt{\frac{1+e}{1-e}}
+\end{equation}
+
+\section{Raketfysik}
+Rymdteknik är inte huvudområdet i astronomiolympiaden, men vissa delar kan komma. Först: tänk en raket som flyger fritt i rymden med massa $m$ och hastighet $v$. Den skickar ut bränsle med massan $-dm$ och med hastigheten $v_{ex}$ relativt raketen (kolla i figur \ref{fig:raketekvation}). Vi kan från detta ställa upp ett uttryck för rörelsemängden innan och efter bränslet sköts ut:
+\begin{align*}
+    mv &= (m+dm)(v+dv) + (-dm)(v-v_{ex}) \iff \\
+    mv &= mv + mdv + dmv + dmdv - dmv +dmv_{ex} \iff\\
+    0 &= mdv + dmdv + dmv_{ex}.
+\end{align*}
+Eftersom $dmdv$ är en så miniskyl term försummar vi denna och fortsätter med
+\begin{align*}
+    dv &= - v_{ex}\frac{dm}{m} \iff\\
+    \int dv &= -v_{ex} \int \frac{dm}{m}
+\end{align*}
+Med några integralregler och logaritmlagar får vi vårt slutresultat: \textbf{Tsiolkovskys raketekvation}:
+\begin{equation}
+    \Delta v = v_{ex}\ln{\frac{m_0}{m}}
+\end{equation}
+där $m_0$ är den ursprungliga massan av raketen, $m$ är den slutgiltiga massan och $\Delta v$ är hur mycket raketen kan öka sin hastighet med sitt bränsle. $\Delta v$ används ofta som ett mått av energin en raket har för diverse manövrar, lite som en budget.
+\begin{figure}
+    \centering
+    \begin{tikzpicture}
+
+% Body
+\draw[thick] (5, 0) arc[start angle=75, end angle=100, radius=20cm];
+\draw[thick] (5, 0) arc[start angle=-75, end angle=-100, radius=20cm];
+\draw[thick] (-3.65,-0.37) -- (-3.65,0.37);
+
+% Fins
+\draw[thick] 
+  (-3.65, 0.37) -- (-4,1.5) -- (-2.5,1.5) -- (-1,0.65);
+\draw[thick] 
+  (-3.65, -0.37) -- (-4,-1.5) -- (-2.5,-1.5) -- (-1,-0.65);
+
+% Exhaust
+\draw[fill=AUYellow!80] (-3.65,-0.2) -- (-6, -0.6) -- (-6, 0.6) -- (-3.65,0.2) -- cycle;
+
+% Vectors and labels
+\draw[-stealth, thick] (-4.2,0) -- (-5.8,0) node[midway,above] {$v-v_{ex}$}; 
+\node[below] at (-5.5,0) {$-dm$};
+\draw[-stealth, thick] (0,0) -- (3,0) node[midway,above] {$v+dv$};
+\node[] at (-2,0) {$m + dm$};
+
+\end{tikzpicture}
+    \caption{En ideal och väldigt vacker raket med massa $m$ och hastighet $v$.}
+    \label{fig:raketekvation}
+\end{figure}
+
+\subsection{Hohmannövergångar}
+Ett vanligt exempel där man kan använda $\Delta v$ är när man ska flytta sig från en cirkulär omloppbana till en annan. Den minsta möjliga $\Delta v$ som krävs för denna manöver och det enklaste sättet att utföra den är en Hohmannövergång (figur \ref{fig:Hohmannövergång}). Raketen gör två ändringar i hastighet för att skapa rätt omloppsbana, alltså kan vi beräkna skillnaden i omloppshastighet på dessa två punkter för att veta den totala $\Delta v$ som krävs.
+\begin{figure} [H]
+    \centering
+    \begin{tikzpicture}
+
+% Parameters for the transfer
+\def\r{1} 
+\def\R{2.5} 
+\def\a{(\r+\R)/2} 
+
+% Creating orbits
+\draw[thick, -stealth,AUBlue] ({\r*cos(-30)},{\r*sin(-30)}) arc[start angle = -30, end angle = 270, radius = {\r}];
+\draw[thick, -stealth,AUBlue] (0,{\R}) arc[start angle = 90, end angle = 300, radius = {\R}];
+\draw[thick, -stealth,AUYellow] (0,-{\r}) arc[start angle = -90, end angle = 90, x radius = 1.7, y radius = {\a}];
+
+% Drawing radii
+\draw[thick, dashed, <->] (0,0) -- ({\r},0) node[midway, below] {$R_1$};
+\draw[thick, dashed, <->] (0,0) -- (-{\R},0) node[midway, below] {$R_2$};
+
+% Drawing the sun
+\draw[thick, fill=white] (0,0) circle (0.15cm);
+\draw[thick, fill=black] (0,0) circle (0.02cm);
+
+% Drawing delta-v vectors
+\draw[thick, -stealth] (0,{-\r}) -- (1.2,{-\r}) node[midway, below] {$\Delta v_1$};
+\draw[thick, -stealth] (0,{\R}) -- (-0.7,{\R}) node[midway, above] {$\Delta v_2$};
+
+\end{tikzpicture}
+    \caption{En Hohmannövergång mellan två cirkulära omloppsbanor}
+    \label{fig:Hohmannövergång}
+\end{figure}
+\noindent Hastigheterna i de cirkulära banorna beräknas enkelt med ekvation \ref{Hastighet cirkel} och för hastigheterna i den elliptiska transfer-banan använder vi ekvation \ref{vis-viva} (vis-viva ekvationen). I det här fallet blir $a$ för transferbanan genomsnittet av de andra två banradierna. Om man sätter ihop allt detta till en ekvation blir resultatet
+\begin{align}
+    \Delta v_{tot.} &= \Delta v_1 + \Delta v_2 \\
+    \Delta v_{tot.} &= \sqrt{GM\left(\frac{2}{R_1}-\frac{2}{R_1+R_2}\right)} - \sqrt{\frac{GM}{R_1}} + \sqrt{\frac{GM}{R_2}} - \sqrt{GM\left(\frac{2}{R_2}-\frac{2}{R_1+R_2}\right)}
+\end{align}
+
+\subsection*{Viktiga formler}
+\begin{center}
+    \begin{tcolorbox}
+        $$T^2 = \frac{4\pi^2}{G(m_1+m_2)}(a_1+a_2)^3$$
+        $$v^2 = GM\left(\frac{2}{r}-\frac{1}{a}\right)$$
+        $$v_{flykt} = \sqrt{\frac{2GM}{R}}$$
+        $$E = \frac{mv^2}{2} - G\frac{Mm}{r}$$
+        $$\Delta v = v_{ex}\ln{\frac{m_0}{m}}$$
+    \end{tcolorbox}
+\end{center}
+
+\section{Uppgifter}
+\begin{multicols}{2}
+\begin{enumerate}
+    \task En människa med massan 70 kg utsätts plötsligt för ett enormt tryck och blir till ett svart hål, hur stort blir hålet som skapas?
+
+    \task Ett år på exoplaneten WASP-33b varar 1,22 dagar. Planeten har 2,81 jupitermassor och dess stjärna, WASP-33, har 1,50 solmassor. Hur långt är avståndet mellan stjärnan och dess planet om vi antar att omloppsbanan är cirkulär?
+
+    \task Vi vill mäta månens massa med en exceptionellt stor kanon på månens nordpol. Vi testskjuter skott med högre och högre hastighet tills de inte längre kommer tillbaka till ytan. Hastigheten vi kommer fram till är 2,38 km/s. \\
+    a) Vad är månens massa om dess radie är 1736 km? \\
+    b) Spelar det roll vilket håll vi skjuter? 
+
+    \task Melvin och Alvin är på en promenad på Mars måne Phobos. Melvin påstår att han kan kasta en boll så hårt att den kommer slå honom i bakhuvudet. Hur hårt måste han kasta för att lyckas? Phobos har radien 11 km och densiteten 1860 kg/m$^3$.
+
+    \task En rymdfarkost i omloppsbana kring Jupiter färdas under 15 sekunder 288 km när den är i periapsis (närmst planeten) vid 420 000 km. \\
+    a) I apoapsis (längst från planeten) är farkosten 660 000 km från Jupiter, men hur snabbt färdas den? \\
+    b) Hur lång tid tar det för farkosten att åka ett varv? \\
+    c) Vad är banans excentricitet?
+    
+    \task NASA vill skjuta upp ett 11 ton tungt teleskop till omloppsbana. För detta krävs idealt ungefär 7,5 km/s av $\Delta v$. Raketen de använder väger utan bränsle ca 100 ton och kan skjuta ut bränsle i 2,2 km/s. \\
+    a) Hur mycket bränsle behöver raketen? \\
+    b) I verkligheten är 9,4 km/s ett rimligare tal för $\Delta v$ kostnaden att ta sig till omloppsbana. Hur mycket bränsle behövs då?
+
+    \task Hur mycket $\Delta v$ krävs för att åka från en låg omloppsbana kring jorden (400 km över ytan) till en geostationär omloppsbana? (I en geostationär bana är omloppstiden 24 h)
+
+    \task Stjärnan S2 har observerats ha en udda omloppsbana kring ett osynligt objekt vid vintergatans mitt. Periodtiden för omloppsbanan är 16,1 år och den halva storaxeln är 970 AU. Vad är objektet stjärnan kretsar kring, vad är dess massa och vad är dess storlek?
+
+    \task Vad är den minsta mängd $\Delta v$ som krävs för att ta sig från omloppsbana 400 km över jordytan till att ha landat på en av Mars poler? Anta att banorna är cirkulära och att mars saknar atmosfär.
+
+    \task Astronomer har kommit fram till att stjärnan FA-2023 har 0,77 solmassor, en radie som är 0,75 solradier samt en planet i omloppsbana. Denna planeten, FA-2023 b, korsar lyckligtvis rakt emellan oss och sin stjärna så att ljuset fördunklas varje 34,6 dagar. \\
+    a) Hur långt är avståndet mellan planeten och stjärnan? Anta att omloppsbanan är cirkulär.\\
+    Mer exakta mätningar av FA-2023 b har gjorts med två metoder. Först har man kollat på hur mycket av ljuset som försvunnit då planeten passerar framför och kommit fram till att det är 1,45 \%. Sedan har man kollat på ljusspektra från stjärnan och sett att ljuset rödskiftats med samma periodtid. Detta skiftet motsvarar som mest en hastighet av 1,47 km/s i vår riktning. \\
+    b) Bestäm storleken av FA-2023 b. \\
+    c) Bestäm planetens densitet. \\
+    d) Bestäm ytgravitationen. \\
+    Tidigare har vi antagit att omloppsbanan är cirkulär. Anta nu istället att den är elliptisk men att planeten är närmst stjärnan när den korsar mellan den och oss. Tiden som fördunklingarna varar är 3,4 timmar.\\
+    e) Vad är banans excentricitet?
+
+    \task Most single-appearance comets enter the inner Solar System directly from the Oort Cloud. Estimate how long it takes a comet to make this journey. Assume that in the Oort Cloud, 35 000 AU from the Sun, the comet was at aphelion.
+
+    \task Estimate the number of stars in a globular cluster of diameter 40 pc, if the escape velocity at the edge of the cluster is 6 km/s and most of the stars are similar to the Sun.
+
+    \task On 9 March 2011 the Voyager probe was 116.406 AU from the Sun and moving at 17,062 km/s. Determine the type of orbit the probe is on. 
+
+    \task Antag att jorden skulle kollapsa till ett svart hål. Vad skulle dess Schwarzschild radie bli?
+
+    %\task Kring stjärnan Cstesiphon kretsar planeten Ahura Mazda med ett avstånd på $d = 2AU$ vid perihelion. Banans excentricitet är $e = 0.78$. Vid aphelion träffas Ahura Mazda plötsligt av asteroiden Angra Mainyu i samma riktning som Ahura Mazda rör sig. Angra Mainyu rör sig i en parabolisk bana. Massan för Cstesiphon är $1.5 M_{\astrosun}$. Massan för Ahura Mazda är $m_{AMZ} = 6 \cdot 10^{21} kg$ och massan för Angra Mainyu är $m_{AMY} = 9 \cdot 10^{13} kg$. Bestäm excentriciteten för Ahura Mazdas nya bana om kollisionen sker i den nya banans aphelion. 
+
+    \task Ett förmörkande binärt stjärnsystem har en period på 80 dagar. Båda stjärnorna har samma massa och rör sig i cirkulära banor kring varandra. Den halva storaxeln har observerats till att vara 0,2''. I spektrumet för systemet kan vi observera de två komponenterna till H$_\alpha$ linjen ($\lambda_0 = 6562,8 \si{\angstrom}$) dela på sig med en maximal delning av 2 Å. Vad är stjärnornas massor och vad är avståndet till dem från solen?
+
+    \task (Final 2023) LIGO (\textit{Laser Interferometer Gravitational-Wave Observatory}) uppmätte 2015 en gravitationsvåg från två oladdade och oroterande svarta hål som slog samman. Genom extremt noggranna mätningar vid skilda platser på jorden lyckades de mäta upp att de svarta hålen roterade $250$ gånger per sekund kring varandra vid ögonblicket då deras händelsehorisonter möttes. Vad är massan hos det resulterande, större, svarta hålet som bildades i kollisionen? Försumma ev. energiförlust från gravitationsvågorna.
+
+    \task (Final 2023) En rymdturist vid namn Beff Jezos vill besöka (och snurra minst ett varv i) dem två mest kända ekvatoriella omloppsbanorna, och undrar hur mycket bränsle hans rymdskepp behöver ha som minst. Mer specifikt vill Beff besöka LEO ($400\si{\kilo\meter}$ över havet, som ISS) och GEO ($35786 \si{\kilo\meter}$ över havet), vilka båda är cirkulära banor. Om själva raketen Mr Jezos ska åka i väger $2$ ton (inklusive Beff) utan bränsle, och hans raket skjuter ut gas i en hastighet på $10\si{\kilo\meter\per\second}$, hur mycket bränsle behöver hans raket ha vid uppskjutning? Ignorera atmosfären och anta att Beff skjuts upp från havsnivå på ekvatorn i jordens rotationsriktning, i valfri riktning. Hans raket är en s.k. Single-Stage-to-Orbit, och släpper alltså inte loss några raketsteg under färd.
+
+    \task \textbf{Philip i perigee} (Final 2024) Ett telekom-företag vill skicka upp Philip i en satellit, med totalmassa 29 ton där Philips massa ingår, till GEO (Geostationary Orbit) från LEO (Low Earth Orbit) för att utföra viktiga experiment. En satellit i GEO har en konstant position över en punkt över jordens ekvator och har därför samma period som jordens rotation runt sin egna axel. LEO ligger ungefär 2000 km över jordens yta. Både LEO och GEO är cirkulära banor. Bestäm den totala rörelsemängdsförändringen för att utföra en Hohmann-övergång mellan banorna. 
+\end{enumerate}
+\end{multicols}

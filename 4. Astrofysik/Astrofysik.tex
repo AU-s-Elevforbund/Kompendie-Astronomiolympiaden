@@ -1,0 +1,399 @@
+
+\chapter{Astrofysik}
+
+Astrofysiken är studien av hur stjärnor fungerar. Både som enskilda system och som del av större system. Detta innebär att detta kapitel kommer vara en studie av gravitationella N-kroppssystem.
+
+\section{Virialsatsen}
+I allmänhet har N-kroppssystem inga analytiska lösningar och kan vara högst kaotiska. Alltså måste vi göra antaganden om systemens struktur för att kunna säga något av värde om dem. I denna del kommer vi göra ett av de svagaste antaganden och det är att
+\begin{equation}
+    \ddot {I} \approx 0,
+    \label{eq: virialkriteriet}
+\end{equation}
+där $I$ är systemets \textbf{tröghetsmoment}. Detta är rotationsmekanikens motsvarighet till mass och definieras i ett system med massorna $m_i$ som
+\begin{equation}
+    I = \sum_i m_ir_i^2,
+\end{equation}
+där $r_i$ är avståndet mellan massan och systemets masscentrum. Antagandet vi har gjort må verka något matematiskt, men det betyder i praktiken "system som ändrar storlek långsammare än det typiskt tar en partikel att åka genom systemet". Detta antagande gäller för:
+\begin{itemize}
+    \item planeter i cirkulära omloppsbanor,
+    \item stjärnor i alla dess stadier,
+    \item galaxer,
+    \item stjärnhopar \&
+    \item nebulosor.
+\end{itemize}
+Men det gäller \textbf{inte} för:
+\begin{itemize}
+    \item planeter i elliptiska omloppsbanor,
+    \item supernovor,
+    \item kolliderande galaxer \& stjärnhopar.
+\end{itemize}
+Alltså kan man se att detta stämmer för de flesta system vi vill studera i astrofysiken. Dessa system kallas för \textbf{virialiserade}. Från ekvation \eqref{eq: virialkriteriet} går det att härleda att 
+\begin{equation}
+    E_p + 2E_k = 0,
+    \label{eq: virial theorem}
+\end{equation}
+vilket är den omtalade \textbf{virialsatsen}. Notera att detta är energiförhållandet i cirkulära omloppsbanor, alltså strävar systemen efter att ha "i genomsnitt" cirkulära banor inom sig. 
+\\\\
+En annan intressant storhet vi kan studera i gravitationella system är värmekapaciteten $C$. Vi tänker oss att den totala kinetiska energin $E_k$ i vårt system beror på temperaturen $T$ som i en ideal gas,
+\begin{equation}
+    E_k = \frac{3N}{2}k_B T,
+\end{equation}
+där $N$ är antalet partiklar i systemet. Då kan vi definiera värmekapaciteten som
+\begin{equation}
+    C = \frac{\partial E_{tot}}{\partial T} = -\frac{\partial E_{k}}{\partial T} = -\frac{3N}{2}k_B < 0.
+\end{equation}
+Här har vi använt virialsatsen för att visa att $E_{tot} = -E_k$. Alltså är värmekapaciteten för ett självgraviterande system negativ. Tolkningen är att om systemet förlorar energi (t.ex. genom strålning) kommer systemet kontrahera och öka i temperatur. I de flesta fall är energiförlusten i någon mån proportionell mot systemets temperatur. Ifall detta är fallet kommer temperaturen att öka exponentiellt över tid medan molnet blir mindre och mindre. Detta kallas för en \textbf{gravitermisk kollaps}. På detta sätt är alla självgraviterande system instabila. Detta är hur nebulosor kollapsar för att skapa stjärnor.
+
+\section{Hydrostatisk jämvikt}
+I denna sektion kommer vi behandla många matematiska formler som ni inte förväntas kunna. Det ni förväntas kunna dock är förståelsen bakom dem.
+\\\\
+Då nebulosor kollapsar för att skapa stjärnor, kommer en jämvikt att uppnås i vilken stjärnan är stabil. Detta är en jämvikt mellan det interna trycket av stjärnan och gravitationen. Vi börjar med att anta sfärisk symmetri för vår stjärna (ett relativt bra antagande). För att studera detta kommer vi att dela in stjärnan i lager av tjocklek $\mathrm{d}r$, med massan $\mathrm{d}m$. Vi finner då att
+\begin{equation}
+    F = F_P + F_G = \mathrm{d}P\cdot A - G\frac{m(r)\mathrm{d}m}{r^2} = 0,
+\end{equation}
+där $A$ är arean av skalet, $r$ är radien och $m(r)$ är massan innesluten innanför $r$. Vi kan förenkla detta vidare genom att konstatera att 
+\[
+A = 4\pi r^2,
+\]
+och att
+\[
+\mathrm{d}m = \rho(r) \cdot V = \rho(r) \cdot 4\pi r^2 \mathrm{d}r,
+\]
+där $\rho(r)$ är densiteten i skalet. Detta ger
+\begin{align}
+    \mathrm{d}P\cdot A &= G\frac{m(r)\mathrm{d}m}{r^2}, \\
+    \iff \mathrm{d}P\cdot 4\pi r^2 &= G\frac{m(r)\rho(r)}{r^2} 4\pi r^2\mathrm{d}r \\
+    \iff \frac{\mathrm{d}P}{\mathrm{d}r} &= G\frac{m(r)\rho(r)}{r^2}.
+    \label{eq: First hydrostatic}
+\end{align}
+Detta är det första kriteriet för hydrostatik. Ett andra kriterium är lätt att hitta genom att kolla på $m(r)$:
+\begin{equation}
+    \frac{\mathrm{d}m}{\mathrm{d}r} =\rho(r) 4\pi r^2.
+    \label{eq: Second hydrostatic}
+\end{equation}
+Tillsammans nu har vi två differentialekvationer som kopplar 3 variabler: $P, m(r)$ och $\rho(r)$. För att få kompletta lösningar behöver vi därför en till ekvation. Om vi antar att stjärnan består av en ideal gas (vilket vi gör) får vi använda ideal gaslagen:
+\begin{equation}
+    P = \rho\frac{k_B}{\mu m_H}T,
+    \label{eq: ideala gas}
+\end{equation}
+där $m_H$ är massan av en väteatom och $\mu$ är snittmassan av en atom i stjärnan jämfört med väte (typiskt ca 1,2 pga helium). Denna ekvation skjuter dock bara problemet framåt eftersom vi nu funnit en ny variabel, $T$. Nu blir det komplicerat eftersom värme kan transporteras på två olika sätt genom stjärnatmosfärer: \textbf{radiativt} och \textbf{konvektivt}. 
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{4. Astrofysik/Stellar structure.png}
+    \caption{Dominerande värmetransportmekanism beroende på storlek av stjärna och djup. \cite{Heat_Transfer_in_Stars}}
+    \label{fig:stellar structure}
+\end{figure}
+Radiativ värmetransport bygger på att värme transporteras med fotoner genom genomskinlig materia. Därför beror denna transportmetod mycket på opaciteten $\kappa$ och på den genomflödande effekten $L$. Radiativ värmetransport kan beskrivas med
+\begin{equation}
+    \frac{\mathrm{d}T}{\mathrm{d}r} = \frac{3\kappa\rho(r)L(r)}{64\pi r^2\sigma T^3},
+\end{equation}
+där $\sigma$ är Stefan-Boltzmanns konstant.
+\\\\
+Konvektiv transport är \textit{ännu jobbigare} eftersom det inte finns en komplett matematisk beskrivning av fenomenet, men det bygger på att varmare material flyter uppåt tills det når kallare områden där det kyls av och sjunker igen. Detta är processen som sker när man gör kola eller gröt. Genom att förenkla till helt joniserade atomer som expanderar och kontraherar adiabatiskt får vi
+\begin{equation}
+    \frac{\mathrm{d}T}{\mathrm{d}r} = \frac{2T}{5P}\frac{\mathrm{d}P}{\mathrm{d}r}.
+\end{equation}
+Vilken av dessa två processer som dominerar beror mycket på $\kappa$, men i praktiken kommer solliknande stjärnor ha ett konvektivt lager längst ut och ett radiativt lager längre in. För större stjärnor är detta omvänt, vilket kan ses i fig. \ref{fig:stellar structure}. Slutligen måste vi beskriva $L$. Detta går att göra genom att säga att all energi som skapas inom stjärnan måste flöda genom alla skal längre ut. Detta ger att
+\begin{equation}
+    \frac{\mathrm{d}L}{\mathrm{d}r} = 4\pi r^2 \rho(r) \varepsilon,
+\end{equation}
+där $\varepsilon$ är effekten av solens materia per kg. Om vi nu kan finna ekvationer för $\kappa$ och $\varepsilon$ som funktioner av $\rho, T,P$ kan vi i princip lösa systemet. Problemet är att det ännu inte finns analytiska beskrivningar av dessa funktioner, utan endast experimentella approximationer. I fig. \ref{fig:kärnprocesser} kan vi se hur $\varepsilon$ varierar beroende på kärnprocess.
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{4. Astrofysik/Kärnstabilitet.png}
+        \caption{Stabiliteten av atomkärnor som en funktion av deras atomnummer. \cite{BritannicaNuclearBindingEnergy}}
+        \label{fig:kärnprocesser}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{4. Astrofysik/Nuclear_energy_generation.svg.png}
+        \caption{Kärnprocessers effektivitet vid olika temperaturer. \cite{NuclearEnergyGeneration}}
+        \label{fig:stabilitet}
+    \end{subfigure}
+    \caption{Egenskaper hos atomkärnor och deras processer.}
+    \label{fig:kärnfysik}
+\end{figure}
+
+\subsection{Kärnfysik}
+Energin i kärnprocesser kommer från stabiliteten hos atomkärnorna. Fusion ger energi genom att kombinera två kärnor med låg bindningsenergi till en kärna med högre bindningsenergi. Som vi kan se i fig. \ref{fig:stabilitet} så är detta mest effektivt för lätta ämnen och förlorar effektivitet desto högre upp man går.
+\\\\
+I början av sina liv kommer stjärnorna att bränna väte till helium genom antingen proton-proton-kedjan eller CNO-cykeln. När stjärnan har bränt slut på väte kommer kärnan att kontrahera tills den uppnår nödvändig temperatur för trippelalfa-processen, en process där tre heliumatomer kombineras till en kolatom. Eftersom trippelalfa-processen brinner vid högre temperatur kommer processen att brinna med mycket högre luminositet och därför ta slut snabbare. Detta gör också att jämvikten kommer att expandera och stjärnan blir då en röd jättetjärna. Efter trippelalfa kommer stjärnan fortsätta bränna tyngre och tyngre ämnen tills man når järn (toppen av fig. \ref{fig:stabilitet}).
+
+\subsection{Empiriska relationer}
+Även om vi inte klarar av att lösa ekvationerna för hydrostatik i stjärnor kan vi studera några empiriska relationer för stjärnor. Under majoriteten av sina liv bränner stjärnorna väte till helium. Detta stadiet kallar vi \textbf{huvudserien} och det är här majoriteten av stjärnans liv spenderas. Om man logaritmiskt plottar stjärnors temperatur mot luminositet i ett s.k. \textbf{HR-diagram} (visat i figur \ref{fig:HR}) kommer man se att alla huvudseriestjärnor ligger på en linje genom diagrammet. Detta sker på grund av att stjärnorna är i hydrostatisk jämvikt.
+\begin{figure} [h]
+    \centering
+    \includegraphics[width=0.8\linewidth]{4. Astrofysik/HR.jpg}
+    \caption{Ett typiskt HR-diagram. \cite{chandraHR}}
+    \label{fig:HR}
+\end{figure}
+Var man hamnar på huvudserien beror helt på den initiala massan av stjärnan. Man kan visa empiriskt att
+\begin{equation}
+    L \propto M^{3,5}
+\end{equation}
+för huvudseriestjärnor, där $L$ är luminositet och $M$ är massa. Beroende på vem man frågar kan man få olika värden på exponenten, allt mellan 3 och 4. Både vi och IOAA använder oss av 3,5 som standard. Från detta kan vi härleda en till relation, livstiden $t$. Om vi säger att mängden förbrukningsbart väte i stjärnan är proportionellt till $M$ och att hastigheten med vilken man förbrukar den är proportionellt till $L$ får vi
+\begin{equation}
+    t \propto \frac{M}{L} \propto \frac{M}{M^{3,5}} = M^{-5/2} \propto L^{-5/7}.
+\end{equation}
+Alltså ser vi att massiva stjärnor lever korta liv på huvudserien och raskt vidare till nästa stadie.
+
+\subsection{Eddington Luminositeten}
+En effekt vi noterbart inte pratade om i den tidigare sektionen är \textbf{stråltrycket}, nämligen trycket som tillförs gasen från fotoner som försöker ta sig ut ur stjärnan. Detta eftersom denna effekt är försumbar i de flesta stjärnor. Detta har dock större påverkan i stjärnornas jättestadier där stråltrycket främst driver massförlust.
+\\\\
+Vi börjar med att studera vad som händer när en elektron absorberar eller sprider en foton. elektronen kommer då att absorbera fotonens rörelsemängd vilket är 
+\begin{equation}
+    p_\gamma = \frac{hf}{c} = \frac{E_\gamma}{c},
+\end{equation}
+där $E_\gamma$ är fotonens energi. Kraften som elektronen känner är då
+\[
+    F_L = \frac{\mathrm{d}p}{\mathrm{d}t} = \frac{\mathrm{d}}{\mathrm{d}t}\frac{E_\gamma}{c}.
+\]
+Så det vi måste finna är effekten av fotonerna som slår elektronen. För det jämför luminositeten $L$, stjärnans totala area och tvärsnittsarean av en elektron $\sigma_T$. Vad betyder ens tvärsnittsarean för elektron? Vi kommer ignorera den frågan och hänvisa till kvantfysik. Om vi slår samman detta får vi att
+\begin{equation}
+    F_L = \frac{L}{4\pi r^2c}\sigma_T.
+\end{equation}
+Vi vill nu studera hur stor vi kan göra stråltrycket innan det sliter sönder stjärnan. För detta jämför vi stråltrycket och gravitationskraften för en elektron och proton. Vi måste använda oss av protonmassan i gravitationsberäkningen eftersom protonerna följer elektroner även om de inte är bundna i atomer. Vi får då
+\begin{align*}
+    F_L &= F_g, \\
+    \iff \frac{L}{4\pi r^2c}\sigma_T &= G\frac{Mm_p}{r^2},
+\end{align*}
+där $M$ är stjärnans totala massa. Från detta får vi den så kallade \textbf{Eddington luminositeten}
+\begin{equation}
+    L_{\text{Edd}} = \frac{4\pi Gm_pc}{\sigma_T} M = 3,2 \cdot 10^4 \frac{M}{M_\odot} L_\odot,
+\end{equation}
+där $M_\odot$ och $L_\odot$ är solens massa respektive luminositet. Detta är alltså den största luminositeten något vätebaserat objekt får ha. Vid luminositeter större än detta kommer hela stjärnan att bli obunden och slita sig sönder. De flesta stjärnor når aldrig Eddington luminositeten ens i sina jättestadier, men även om en stjärna närmar sig $L_\text{Edd}$ kommer den att uppleva stor massförlust. 
+
+\section{Exotiska rester}
+\subsection{Lättare stjärnor}
+För lättare stjärnor ($M < 1,5M_\odot$) slutar jättestadiet genom att stjärnans yttre lager skickas ut från stråltrycket och skapar en \textbf{planetarisk nebulosa} medan kärnan förblir intakt. Eftersom dessa stjärnor har för liten massa har kärnan inte nått hela vägen fram till järn i sin fusion än och kommer därför vara en mix av kol och syre. När lagren förloras försvinner också mycket av trycket utifrån vilket innebär att fusionen också slutar. Utan någon fusion kollapsar kärnan under sin egen gravitation till en \textbf{vit dvärg}. Vita dvärgar kan inte beskrivas som en ideal gas av atomer utan uppvisar en massa udda kvanteffekter. Med en så hög densitet som dessa stjärnor har kommer antalet fria energinivåer vid låga energier i stjärnan börja ta slut vilket tvingar upp elektronerna i högre energinivåer. Detta skapar ett tryck som kallas för degenereringstryck och kan för den intresserade beskrivas icke-relativistiskt som
+\begin{equation}
+    P = \frac{8\pi h^2}{15m_e}\left(\frac{3\rho}{8\pi m_p\mu_e}\right)^{5/3},
+\end{equation}
+vilket ser ut som en komplicerad ekvation tills man inser att det är en konstant gånger $\rho^{5/3}$. Alltså behöver vi inte bry oss om $T$ som vi gjorde i ekvation \eqref{eq: ideala gas}, alltså slipper vi värmetransport! Till skillnad från huvudseriestjärnor kan vi lösa detta systemet analytiskt och då får vi att
+\begin{equation}
+    R_\text{WD} \propto M_\text{WD}^{-1/3}.
+\end{equation}
+Alltså minskar vita dvärgar med större massa. Vita dvärgar med mycket hög massa kommer dock med denna modell att ha elektroner som rör sig i över ljushastigheten och kommer därför producera ett tryck som är på tok för högt. Om vi lägger till de relativistiska effekterna kommer vi få att radien minskar ännu snabbare och blir 0 vid $M = 1,44M_\odot$, också känt som Chandrasekhar-massan. Alltså är vita dvärgar inte tillåtna att ha högre massor i vilket fall de kollapsar under egen vikt. Om det skulle hända att en vit dvärg formas med en lägre massa men sedan ansamlar sig mer, till exempel genom binärt system, och därefter korsar $M_{Ch}$ så kommer all kol och syre bli till järn i en enorm explosion som kallas \textbf{supernova typ 1a} (thermonuclear supernovae). Eftersom dessa sker vid konstant massa kommer alla SN1a ha den absoluta magnituden $M_{bol.}=-19,3$. 
+
+\subsection{Tyngre stjärnor}
+För stjärnor över $1,5M_\odot$ kommer de yttre lagren vara för hårt bundna för att strålas bort. Fusionen här kommer därför fortsätta hela vägen tills stjärnan har en kärna helt av järn. När stjärnan till slut får slut på sin energi blir kollapsen mycket mer våldsam i form av en \textbf{supernova typ 1b, 1c eller II} (core-collapse supernovae). Energin för supernovan kommer från potential-skillnaden av att kontrahera hela stjärnan till en liten reststjärna. 
+\\\\
+Resten kommer antingen vara en \textbf{neutronstjärna} eller ett \textbf{svart hål}. Neutron stjärnor är liknande till vita dvärgar förutom att alla protoner och elektroner tryckts ihop för att skapa neutroner. Degenereringstrycket kommer i detta fallet från neutronerna istället för elektronerna men matten är liknande, om än något mer komplicerad på grund av allmän relativitet. Motsvarigheten till Chandrasekhar massan för neutronstjärnor är \textbf{Tolman-Oppenheimer-Volkoff gränsen} som befinner sig någonstans mellan 2,2 och 2,9 $M_\odot$. Vid högre massor finns det inget tryck som kan övervinna gravitationen och ditt objekt kollapsar till ett svart hål, där all massa tros vara i en enda punkt.
+
+\section{Variabla stjärnor}
+På vissa delar av HR-diagrammet når aldrig stjärnorna jämvikt mellan stråltryck och gravitation. Istället kommer stjärnans atmosfär bete sig likt en oscillator och expandera och kontrahera med tid i en typ av svängning. Denna svängning drivs av atmosfärens varierande opacitet $\kappa$ med förändrande tryck och innebär att svängningen kommer att behålla sin styrka medan den i de flesta stjärnor förlorar styrka till friktion. Denna typen av stjärnor kallas för \textbf{variabler}.
+\\\\
+Det finns flera typer av variabler, alla med en unik underbyggande fysik. Vi kommer inte prata om alla av dem utan ett par som har visat sig centrala för astronomin. Dessa är \textbf{Cepheid}-variablerna och \textbf{RR-Lyrae} stjärnorna. Dessa två typer har oscillationskurvor som går att känna igen väldigt enkelt och kan därför karaktäriseras på långa avstånd. Dessa kurvor går att se i figur \ref{fig:variabler}.
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[b]{0.5\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{4. Astrofysik/Cepheid.png}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.5\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{4. Astrofysik/RR-Lyrae.png}
+    \end{subfigure}
+    \caption{Flux-graf av en Cepheid-variabel (V) och en RR-Lyrae stjärna (H). \cite{OGLE_Website}}
+    \label{fig:variabler}
+\end{figure}
+Anledningen till att vi lägger tryck bakom dessa två variabla stjärnor är att man i början av 1900-talet fann sätt att bestämma deras luminositeter utifrån deras perioder. För RR-Lyrae stjärnor gäller att alla stjärnor har ungefär samma luminositet (skiljer sig mellan modeller, men accepterat är $M=0,6\pm0,2$) medan för Cepheider kan vi visa att följande empiriska formel gäller
+\begin{equation}
+    M = -2,78(\lg(P)-1)-4,00,
+\end{equation}
+där $M$ är den absoluta magnituden och $P$ är periodtiden av oscillationerna i dygn. Eftersom periodtiden av en variabel stjärna är mycket enkel att observera kan vi med detta förhållande beräkna absoluta magnituder av stjärnor mycket längre bort än vad man kunde göra parallax mätningar. Detta förhållande (kallat \textbf{Leavitt's lag}) användes för att första gången mäta avstånden till andra galaxer.
+
+\section{Binära system}
+Stjärnor föds oftast i grupp, när det finns mycket gas att tillgå klumpas den i flera klumpar. Ofta föds stjärnor så nära att de blir gravitationellt bundna i samma system. Binära stjärnsystem kan upptäckas på många olika sätt och klassificeras därefter. Följande är de vanligaste:
+\begin{enumerate}
+    \item \textbf{Visuella}: De två stjärnorna går att skiljas åt med en vinkel däremellan.
+    \item \textbf{Spektroskopiska}: De två stjärnorna rör sig i olika riktning i sina banor och delar därför upp spektrallinjer i 2 från doppler-effekten. Separationen av linjerna motsvarar deras hastigheter relativt varandra.
+    \item \textbf{Förmörkande}: Stjärnorna täcker varandra sett från jorden vilket skapar dippar i deras flux. Dippen i flux motsvarar fluxet av den täckta stjärnan.
+    \item \textbf{Astrometriska}: Endast ena stjärnan syns men kommer på grund av den andra stjärnan variera så mycket i position i sin omloppsbana att den ser ut att wobbla fram. Vinkeln den rör sig är radien av dens omloppsbana kring sin kompanjon.
+\end{enumerate}
+Stjärnor förekommer såklart även i system av 3 och flera, men dessa är i grunden instabila då 3-kroppssystem är i grunden kaotiska. Magnituden av två sammanlagda stjärnor fås genom att addera deras flux
+\begin{equation}
+    m_{tot} = -2,5 \lg{\frac{F_1+F_2}{F_0}} = -2,5 \lg{\frac{F_010^{\frac{m_1}{-2,5}}+F_010^{\frac{m_2}{-2,5}}}{F_0}} = -2,5 \lg{(10^{\frac{m_1}{-2,5}}+10^{\frac{m_2}{-2,5}})} ,
+\end{equation}
+där $m_1, m_2$ är de två stjärnornas individuella magnituder och $F_0$ är Vegas flux. Flerkroppssystem uppstår inte bara med stjärnor. \textbf{Exoplaneter} (planeter utanför solsystemet) är i grund och botten i binära system med sina värdstjärnor. Exoplaneter upptäcks på så vis på liknande sätt som binära stjärnor men med större möda. En skillnad jämfört stjärnor att exoplaneters luminositet oftast är försumbar. Detta innebär att man oftast inte märker när en exoplanet går bakom sin värdstjärna (\textbf{secondary transit}) utan endast när planeten täcker stjärnan (\textbf{primary transit}). Då detta händer minskar fluxet med $\Delta F$ enligt
+\begin{equation}
+    \frac{\Delta F}{F} = \left( \frac{R_p}{R_*}\right)^2,
+\end{equation}
+där $R_p$ och $R_*$ är de respektive radierna för planeten och stjärnan. 
+
+\section{Stjärnhopar}
+Ofta när en stjärna föds i en nebulosa skapas inte bara binära system som binds samman utan även flera separata stjärnsystem. Dessa system är inte i omloppsbana kring varandra men är oftast svagt gravitationellt bundna och rör sig därför genom sin galax i en klump. Dessa klumpar kallas \textbf{stjärnhopar} och går att observera över hela Vintergatan. Det finns två typer av stjärnhopar, öppna och klotformiga. 
+\\\\
+\textbf{Öppna stjärnhopar} är (relativt) unga samlingar av stjärnor som lämnat/konsumerat sin nebulosa men fortfarande rör sig i klump på himlen. Dessa hopar kännetecknas av att de har låg densitet och en stor spridning av huvudseriestjärnor. Över tid sprids dessa hopar ut i galaxen då deras låga massa inte kan hålla ihop gruppen i längden. Solen har en gång varit del av en sådan här hop. Dessa hopar rör sig huvudsakligen bland andra stjärnor i galaxskivan.
+\\\\
+\textbf{Klotformiga stjärnhopar} är betydligt äldre hopar som på grund av högre massa lyckats hållas intakta över längre tid. Dessa kännetecknas av att de har större massa och högre densitet än de öppna stjärnhoparna samt att de kvarlevande stjärnorna är kallare. Dessa stjärnhopar begränsas inte av galaxskivan utan finns även ovanför och under galaxskivan.
+\\\\
+Eftersom stjärnor med olika massa har olika livslängder kommer sammansättningen av stjärnhopar utvecklas över tid. Tyngre stjärnor till vänster i huvudserien på HR-diagrammet kommer snabbare ta slut på sitt väte och lämna huvudserien. För de flesta stjärnhopar finns det alltså då en punkt på huvudserien vid vilken det inte finns starkare stjärnor eftersom de lämnat för sina respektive jättefaser. Denna punkt ("\textbf{Main sequence turn-off point}") gör det möjligt för oss att datera stjärnhopen. På detta sätt har man funnit både unga stjärnhopar och stjärnhopar lika gamla som Vintergatan.
+\\\\
+Stjärnorna i en klotformig stjärnhop kan ses som partiklar i en självgraviterande gas kan man applicera virialsatsen \eqref{eq: virial}. Energiförlusten består här inte av elektromagnetisk strålning utan av att stjärnor blir slungade ut ur hopen efter nära träffar med andra stjärnor. Detta är en långsam, men mätbar process som långsamt gör att klotformiga stjärnhopar ökar i densitet och slutligen når en gravitermisk kollaps. Slutresultatet av detta är att stjärnor smälter samman i hopens kärna. Detta är hur supermassiva svarta hål skapas.
+
+\section{Galaktisk astrofysik}
+
+En galax är en enorm samling av materia. En sådan innehåller stjärnor, gas, stoft och förmodad mörk materia, sammanbunden genom gravitation. De större galaxerna har cirka 10\textsuperscript{11} solmassor stjärnor, mellan en och tio miljarder solmassor interstellär gas och 10\textsuperscript{12} solmassor mörk materia. Många galaxer, kanske de flesta, inkluderar även supermassiva kompakta objekt, sannolikt svarta hål i centrum. 
+\\\\
+Den galax vi befinner oss i är Vintergatan som är en stavspiralgalax. 
+\\\\
+Edwin Hubble gjorde på 1930-talet ett system för klassificering av galaxer med elliptiska galaxer, linsformade galaxer, irreguljära galaxer, normala spiralgalaxer och stavspiralgalaxer. Det existerar också mellanformer och former som faller utanför  dessa grupper  då (om)bildning av galaxer är en fortgående process. 
+\\\\
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{4. Astrofysik/Hubble_sequence_photo.png}
+    \caption{Hubbles galaxklassifikation. \cite{gsuHubbleTuningFork}}
+    \label{fig:enter-label}
+\end{figure}
+E är en elliptisk galax, S är en spiralgalax, SB är en stavspiralgalax, och Irr är en irreguljär galax. Siffran efter E talar om hur excentrisk galaxen är. Denna siffra är $10\cdot(a-b)/a$, där $a$ är storaxeln och $b$ är lillaxeln så som vi ser den. Bokstaven efter S och SB är a, b eller c som står för hur tät lindade spiralarmarna är och storleken hos centralellipsoiden. En Sa-galax har tätt lindade och svagt definierade armar och har ett relativt stort kärnparti. En Sc-galax å andra sidan har öppna väldefinierade armar och ett litet kärnparti. 
+
+\subsection{Mörk materia}
+Massan av galaxer kan mätas på två olika sätt. Man kan uppskatta mängden synlig materia i galaxen genom att studera den totala luminositeten av galaxen i kombination med galaxens spektrum. Här använder vi vår tidigare relation för stjärnornas massor. Man kan också studera omloppshastigheten av stjärnor i galaxen med hjälp av doppler. Om man antar cirkulära omloppsbanor får man då ett förhållande för galaxens densitet vid olika punkter. 
+\\\\
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{4. Astrofysik/Galxyrot.png}
+    \caption{Rotationen av en typisk galax på grund av mörk materia. \cite{newby2019rotationcurve}}
+    \label{fig:enter-label}
+\end{figure}
+Den sistnämnda metoden visar en massa cirka 5 gånger större än den synliga. Den visar dessutom en fördelning som sträcker sig mycket längre ut från kärnan än vad den synliga materien verkar gå. Detta eftersom rotationshastigheten inte verkar avta med avståndet som förväntat utan snarare planar ut vid höga avstånd från galaxens centrum. Denna osynliga materian kallar vi för \textbf{mörk materia}.
+
+\subsection{Tully-Fisherrelationen}
+Som vi tidigare såg har de flesta galaxer en tydligt definierad rotationshastighet som beror på dess storlek och massa. Denna kan man enkelt mäta för även avlägsna galaxer med dopplerförskjutning. För specifikt spiralgalaxer har man experimentellt hittat en relation mellan denna rotationshastigheten och galaxens totala luminositet. Denna relation är
+\begin{equation}
+    L \propto v^4.
+\end{equation}
+Eftersom $L$ kan användas i avståndsmodulen är detta en relation som kan användas för att hitta avståndet till galaxer långt borta. Det är dock värt att notera att felmarginalerna på denna relationen är enorma och kommer därför ofta ge orimliga svar.
+
+\subsection*{Viktiga formler}
+\begin{center}
+    \begin{tcolorbox}
+        $$ E_p + 2E_k = 0 $$
+        $$ C < 0 $$
+        $$ L \propto M^{3,5} $$
+        $$ L_\text{Edd} = 3,2 \cdot 10^4 \frac{M}{M_\odot}L_\odot$$
+        $$ M = -2,78(\lg(P) - 1) - 4,00 $$
+        $$ \frac{\Delta F}{F} = \left( \frac{R_p}{R_*}\right)^2$$
+        $$ L \propto v^4 $$
+    \end{tcolorbox}
+\end{center}
+ 
+\section{Uppgifter}
+\begin{multicols}{2}
+\begin{enumerate}
+
+    \task Vilka typer är följande stjärnor (huvudserie, jättar, superjättar, vita dvärgar)?
+    \begin{enumerate}
+        \item $\lambda_{\text{Max}} = 7500 \si{\angstrom}$, $L = 0,2 L_\odot$ 
+        \item $\lambda_{\text{Max}} = 1500 \si{\angstrom}$, $L = 0,1 L_\odot$ 
+        \item $\lambda_{\text{Max}} = 2900 \si{\angstrom}$, $L = 2000 L_\odot$ 
+        \item $\lambda_{\text{Max}} = 1200 \si{\angstrom}$, $L = 50 L_\odot$ 
+    \end{enumerate}
+    
+    \task Två stjärnor i ett kluster skiljer sig i ljusstyrka med en faktor 10. Den starkare har temperaturen 6000 K medan den svagare har temperaturen 5000 K. Vad är förhållandet mellan deras radier?
+    
+    \task När en viss stjärna går från att vara i huvudserien till att vara en röd jätte kommer dess temperatur att minska med en faktor 3 medan radien ökar med en faktor 100. Hur mycket ljusstarkare blir den på himlen?
+
+    \task Polaris (polstjärnan) är den närmaste typ 1 Cepheiden till solen vi hittat. Den har en period på 7,42 dagar och den apparenta magnituden 1.98, hur långt bort är den? 
+
+    \task Edwin Hubble observerade i början av 1900-talet Cepheid variabeln M31-V1 i Andromeda som då ansågs vara en nebulosa. Han bestämde dens periodtid till 31.4 dagar och använde Leavitt's lag för att beräkna avståndet till stjärnan. Hur långt bort är andromeda om den apparenta magnitud han observerade var 18.5? Detta var första gången mänskligheten hade bevis för att galaxer fanns utanför vintergatan.
+
+    \task Den hittills enda supernovan som har observerats i andromedagalaxen var Sn 1885A och hade den apparenta magnituden +6 (på gränsen till synlig med blotta ögat). Använd detta tillsammans med svaret i förra frågan för att avgöra om den var av typ 1a eller ej. 
+
+    \task En supernova (SN 2011fe) av typ 1a syntes i M101 (Pinwheel galaxy) med den apparenta magnituden +9.9. Hur långt bort är M101?
+
+    \task Vad är den maximala luminositeten av en huvudseriestjärna? Alltså, vilken är huvudseriens övre gräns?
+    
+    %\task Livslängden av en stjärna på huvudserien beror på den tillgängliga mängden väte i kärnan och hur snabbt den konsumeras. Bestäm ett uttryck, kan vara en proportionalitet, för hur länge en huvudseriestjärna med massan $M$ lever.
+
+  \task Stjärnor på avståndet 20 000 ljusår från en galax centrum rör sig ett var på 300 miljoner år. Beräkna massan av den materia som finns i galaxen inom detta avstånd från galaxens centrum.
+
+    \task (Final 2023) Polonium-210 kan alfasönderfalla till bly-206, antingen direkt eller genom en exciterad bly-atomkärna (se sönderfallsschema nedan). Beräkna gammafotonens energi. Relevanta nuklidmassor är $m(\ce{^{210}_84Po}) =  \SI{209,9828736}{\atomicmassunit}$, $m(\ce{^{206}_82Pb})=\SI{205,9744653}{\atomicmassunit}$, och $m(\ce{^4_2He})=\SI{4,00260325}{\atomicmassunit}$.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.5\textwidth}{!}{%
+\begin{circuitikz}
+\tikzstyle{every node}=[font=\LARGE]
+\draw [line width=1pt, short] (2.5,11.5) -- (6.75,11.5);
+\node at (10.25,6.625) {$\gamma$};
+\draw [line width=1pt, short] (8,8.5) -- (12.25,8.5);
+\node at (8,10.25) {$\alpha$, \SI{4.502}{\MeV}};
+\node at (6.,8) {$\alpha$};
+
+\draw [line width=1pt, short] (8,4.75) -- (12.25,4.75);
+\draw [ line width=1pt, -Stealth] (4.75,11.5) -- (8,8.5);
+\draw [ line width=1pt, -Stealth] (4.75,11.5) -- (8,4.75);
+\draw [ line width=1pt, -Stealth] (10,8.5) -- (10,4.75);
+\node at (4.75, 12) {$\ce{^{210\text{}}_84Po}$};
+\node at (10, 9) {$\ce{^{206\text{m}}_82Pb}$};
+\node at (10, 4) {$\ce{^{206}_{82}Pb}$};
+\end{circuitikz}
+}%
+\end{figure}
+
+    \task \textbf{Stjärnornas ålderdomshem} (Final 2024) Nedan finns HR-diagram för 3 stjärnhopar.
+    \begin{enumerate}
+        \item Ordna hoparna enligt ålder och förklara varför.
+        \item Uppskatta åldern av stjärnhop A. Till er hjälp har ni att astrofysiker funnit dessa empiriska förhållanden för huvudserie-stjärnor:
+        \[
+        L \sim M^{3,5} , \; t \sim M^{-2,5}
+        \]
+        där $L$ är stjärnans luminositet, $M$ dess massa och $t$ dess livstid på huvudserien. Solen kommer leva ca 10 miljarder år på huvudserien.
+    \end{enumerate}
+\end{enumerate}
+\end{multicols}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width = 0.8\textwidth]{4. Astrofysik/Hopar.png}
+        \caption{Tre stjärnhopar i olika åldrar, $L_0$ står för solens luminositet.}
+        \label{fig:enter-label}
+    \end{figure}
+\begin{enumerate}
+    \task \textbf{En kärnfull fråga} (Final 2024) En högt aktuell forskningsfråga är hur densiteten av neutronstjärnor varierar med radien. Detta uttrycks generellt genom en \textit{equation of state} (EOS). Att studera EOS kan öka vår förståelse för både neutronstjärnor och grundläggande kärnfysik.  I denna fråga skall vi undersöka en EOS som använder styckvisa polytroper\footnote{En polytrop är ett särskilt beroende mellan tryck och densitet, som inte är vidare relevant här.} och använda data från Laser Interferometer Gravitational-Wave Observatory (LIGO) för att inferera massan av bly. På detta sätt är det också möjligt att begränsa modelparametrar för EOS genom att jämföra med mätningar av kärnmassor.
+
+    Vi kommer att börja med att undersöka frekvensen av utsända gravitationsvågor, och utifrån ett givet värde på frekvensen ta reda på vilken av våra modeller som kan anses ligga i linje med denna frekvens. Därefter skall vi vidare dra slutsatser kring modellens giltighet genom en koppling mellan våra modeller och massan av atomkärnor som vi kan mäta.
+
+    Låt oss anta att vi observerar en sammansmältning av två neutronstjärnor. Låt systemet vara symmetriskt och approximativt cirkulärt, d.v.s. båda neutronstjärnorna har lika stor massa om $1,4 M_{\odot}$. Dessa system emitterar gravitationsvågor till följd av kropparnas rörelse, som har en frekvens som är dubbelt så stor som orbitalfrekvensen.
+
+
+    \begin{enumerate}
+        \item Antag att neutronstjärnorna har ett avstånd mellan sig lika med $a$. Beräkna frekvensen av de utsända gravitationsvågorna, $f_{\mathrm{GW}}$.
+
+
+        \item För EOS med styckvisa polytroper kan radien för en $1,4 M_{\odot}$ neutronstjärna uttryckas approximativt som 
+        \begin{equation*}
+            R_{1,4} \simeq 9,68 + 0,168p_1 - 0,00120p_1^2\; \si{\kilo\meter},
+        \end{equation*}
+        där $0 \leq p_1 \leq 20,933\, \si{\mega\eV}$ är ett tryck och genomgående anges i $\si{\mega\eV}$. I detta empiriska samband ignorerar vi dimensionsfel. 
+    
+        Utgå från Tabell \ref{tab:QLIGO} nedan. Antag att vi har observerat att symmetriska binära neutronstjärnsystem med massorna ovan i genomsnitt har en frekvens om $\SI[separate-uncertainty = true]{4500 \pm 300}{\hertz}$ (vid provdagen stod det $\SI[separate-uncertainty = true]{1100 \pm 150}{\hertz}$)vid sammansmältningsögonblicket. Bestäm vilken av modellerna som kan anses ligga i linje med dessa observationer. Antag att de kan anses ligga i linje med observationerna om de ligger inom den angivna felmarginalen.
+
+    \begin{table}[h!]
+        \centering
+        \begin{tabular}{c|c|c}
+             Modell &  $p_1\; \left[\si{\mega\eV}\right]$ & $\gamma$ \\
+             \toprule
+             1 & 14,304 & 2,533 \\
+             2 & 20,933 & 2,770 \\
+             3 & 9,676 & 2,290 \\
+        \end{tabular}
+        \caption{Modellparametrar för tre olika polytropiska EOS. Parametern $\gamma$ är en dimensionslös parameter.}
+        \label{tab:QLIGO}
+    \end{table}
+
+    
+        \item Massan av bly-208 ($\ce{^{208}_{82}Pb}$) är enligt experiment i labb mätt till 207,976652 $\si{\dalton}$. Utifrån en enklare teoretisk modell kan vi uttrycka bindningsenergin av bly-208 som\footnote{Har du tid över kommer här en liten sidenote. Idén i denna fråga är att formuleringen av en EOS samspelar med energin i nukleär materia. Bland annat betraktar vi implicit en s.k. symmetrienergi, som är energin som uppkommer då materian avviker från lika andel protoner och neutroner. Detta är en viktig del i modelleringen av neutronstjärnor, men är också något som tas i beaktning vid teoretiska beräkningar av atomkärnors massor. Här betraktar vi en sammanslagning av dessa betraktelser och den s.k. \textit{liquid drop modellen} för kärnmassor för att se hur observationer kan kopplas till massan av atomkärnor.}
+
+        \begin{equation*}
+            E_B(\ce{^{208}_{82}Pb}) = 1549,3 + 21,815\cdot1,85^{-\gamma}p_1 \; \si{\mega\eV}.
+        \end{equation*}
+        Bestäm utifrån detta vilken av de ovan givna modellerna som överensstämmer bäst med mätningar.
+
+        \item Antag att vi undersöker en modell där vi har en symmetrisk sammanslagning av lika massiva svarta hål istället för neutronstjärnor. Om den gravitationsvågsfrekvensen vid sammansmältningen är densamma som i delfråga \textit{b}), vad är då massan av en av de svarta hålen?
+    \end{enumerate}
+
+\end{enumerate}
