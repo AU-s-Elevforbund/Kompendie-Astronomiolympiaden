@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: IOAA:s syllabus
+    url: https://ioaastrophysics.org/resources/IOAA%20Syllabus
+    about: Den officiella syllabusen som kompendiet ska täcka
+  - name: Gamla IOAA-prov
+    url: https://ioaastrophysics.org/resources/problems-from-past-ioaa
+    about: Prov och lösningar från tidigare olympiader

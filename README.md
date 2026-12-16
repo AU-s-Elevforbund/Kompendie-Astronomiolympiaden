@@ -21,11 +21,12 @@ Dokumentet kompileras med **XeLaTeX** och biber. Typsnittet Open Sans måste fin
 
 ## Hur man bidrar
 
-1. Gör ändringen på en egen gren, antingen direkt i GitHubs webbredigerare eller lokalt.
-2. Öppna en pull request mot `main`. GitHub Actions bygger PDF:en automatiskt, och du kan ladda ner den under fliken **Checks** eller **Actions** för att kontrollera resultatet.
-3. När ändringen är granskad slås den ihop med `main`.
+Kompendiet ska täcka syllabusen för [IOAA](https://ioaastrophysics.org/resources/IOAA%20Syllabus). Planerade förbättringar finns som [ärenden](https://github.com/AU-s-Elevforbund/kompendie-astronomiolympiaden/issues), ordnade i milstolparna v1.1, v1.5 och v2.0.
 
-Skriv gärna en mening per rad i `.tex`-filerna. Då blir ändringarna lättare att granska.
+- [CONTRIBUTING.md](CONTRIBUTING.md): arbetsflöde, etiketter och vilka källor och figurer som får användas.
+- [STILGUIDE.md](STILGUIDE.md): notation, enheter, uppgifter och figurer.
+
+Kort version: gör ändringen på en egen gren, öppna en pull request mot `main`, kontrollera PDF:en som byggs automatiskt och be någon granska. Skriv gärna en mening per rad i `.tex`-filerna, så blir ändringarna lättare att granska.
 
 ## Ge ut en ny version
 
