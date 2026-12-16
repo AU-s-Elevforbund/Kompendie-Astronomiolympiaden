@@ -1,0 +1,132 @@
+\usepackage{amsmath,amsthm,amsfonts,amssymb,mathrsfs}
+\usepackage{graphicx, physics}
+\usepackage[utf8]{inputenc}
+\usepackage[labelfont=bf]{caption}
+\usepackage[margin=1.2in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage[swedish]{babel}
+\usepackage[colorlinks=false]{hyperref}
+\usepackage{float}
+\usepackage{gensymb}
+\usepackage{multicol}
+\usepackage{siunitx}
+\usepackage[version=4]{mhchem}
+\usepackage{booktabs}
+\usepackage{circuitikz}
+\usetikzlibrary{shapes.geometric, calc}
+\usepackage{tcolorbox}
+\usepackage{icomma}
+\usepackage{pgfplots}
+\usepackage{subcaption}
+\usepackage{biblatex}
+\usepackage{booktabs}
+\usepackage{ wasysym }
+\addbibresource{references.bib}
+
+\renewcommand*{\earth}{{\oplus}}
+
+\begin{comment}
+\newcommand*{\wasyfamily}{\fontencoding{U}\fontfamily{wasy}\selectfont}
+\renewcommand*{\astrosun}{{\odot}}
+\newcommand*{\mercury}{{\text{\wasyfamily\char39}}}
+\newcommand*{\venus}{{\text{\wasyfamily\char25}}}
+\newcommand*{\earth}{{\oplus}}
+\newcommand*{\mars}{{\text{\wasyfamily\char26}}}
+\newcommand*{\jupiter}{{\text{\wasyfamily\char88}}}
+\newcommand*{\saturn}{{\text{\wasyfamily\char89}}}
+\newcommand*{\uranus}{{\text{\wasyfamily\char90}}}
+\newcommand*{\neptune}{{\text{\wasyfamily\char91}}}
+\newcommand*{\pluto}{{\text{\wasyfamily\char92}}}
+\newcommand{\vernal}{\usefont{U}{wasy}{m}{n}\symbol{23}}
+\end{comment}
+\newcommand*{\eye}{{\textproto{\Aayin}}}
+\newcommand*{\planet}{{\bullet}}
+
+\DeclareSIUnit \parsec {pc}
+\DeclareSIUnit \lightyear {ly}
+\DeclareSIUnit \degcelc {\degree C}
+\DeclareSIUnit \year {\text{år}}
+\DeclareSIUnit \au {AU}
+\DeclareSIUnit \atomicmassunit {u}
+\DeclareSIUnit \magnitude {mag}
+\DeclareSIUnit \dag {dagar}
+\DeclareSIUnit \arcsec {as}
+\DeclareSIUnit \radian {rad}
+\DeclareSIUnit \electronvolt {eV}
+\DeclareSIUnit \hertz {Hz}
+\DeclareSIUnit\eVperc{\eV\per\clight}
+\DeclareSIUnit\clight{\text{\ensuremath{c}}}
+
+% Uppgiftsnumrering
+% Define a new counter for tasks
+\newcounter{task}
+\numberwithin{task}{chapter} % Reset and format task counter as chapternumber.tasknumber
+
+\renewcommand{\thesection}{\arabic{section}}
+
+\newcounter{answer}
+\numberwithin{answer}{section} % Reset and format task counter as chapternumber.tasknumber
+
+% Define a command for tasks
+\newcommand{\task}{
+    \refstepcounter{task}
+    \item[\textbf{\thetask}]
+}
+
+\newcommand{\answer}{
+    \refstepcounter{answer}
+    \item[\textbf{\theanswer}]
+}
+
+\title{AO - bok}
+\author{Astronomisk Ungdoms olympiadgrupp}
+\date{November 2024}
+
+\usepackage{fontspec} % Allows custom font usage (requires XeLaTeX or LuaLaTeX)
+\usepackage{titlesec} % For customizing titles
+
+% Set main font to Open Sans Light
+\setmainfont{Open Sans}[
+    Weight=300, % Light weight
+]
+
+% Set titles to Exo Bold
+\newfontfamily\TitleFont{Fonts/Exo-VariableFont_wght.ttf}[
+    Weight=700, % Bold weight
+]
+
+%%Preliminary definitions, needed by the options
+\newcommand{\headlinecolor}{\normalcolor}
+\RequirePackage{xcolor}
+\definecolor{AUYellow}{HTML}{FFB600}
+\definecolor{AUBlue}{HTML}{071D49}
+\definecolor{linkBlue}{HTML}{0C408F}
+\definecolor{SpaceGray}{HTML}{26262A}
+\definecolor{RFSBlue}{HTML}{6caddf}
+
+
+\DeclareOption{AUYellow}{\renewcommand{\headlinecolor}{\color{AUYellow}}}
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{article}}
+\ProcessOptions\relax
+
+\tcbuselibrary{most}
+\tcbset{colback=white, coltext=AUBlue, colframe=AUYellow, boxrule=3pt, enhanced, drop fuzzy shadow, arc=2mm, arc is angular, width=0.9\textwidth}
+
+%=====================================
+% Kommando för att skapa gul snygg linje
+%=====================================
+% \newcommand{\AUlinje}{        \noalign{\global\arrayrulewidth=1mm}
+%         \arrayrulecolor{AUYellow}\hline}
+\newcommand{\AUlinje}{\textcolor{AUYellow}{\rule{\textwidth}{3pt}}}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\thepage}
+\renewcommand{\headrule}{\color{AUYellow}\rule{\textwidth}{\headrulewidth}}
+\rhead{\leftmark}
+
+\setcounter{tocdepth}{1}
+
+\renewcommand{\labelitemi}{$\star$}

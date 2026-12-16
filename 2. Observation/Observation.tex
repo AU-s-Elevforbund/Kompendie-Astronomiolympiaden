@@ -1,0 +1,682 @@
+\chapter{Observationell astronomi}
+
+\section{Tid}
+Det finns flera sätt att definiera ett dygn inom astronomin och att vet skillnaden är (tyvärr) viktigt. Det vanliga dygnet du är van vid är definierat som tid det tar mellan att solen står högst upp på himlen tills att den gör så igen. Detta kallas för ett \textbf{synodiskt dygn} och är definierat till 24h. Solen kommer dock att ha flyttat sig lite under dygnet så om vi vill vet hur lång tid det tar för stjärnorna att återkomma till sin plats behöver vi ett \textbf{sideriskt dygn} vilket är ca 23h 56min 4s. Oftast inom astronomin är vi mer intresserade av stjärnorna och använder därför det sideriska dygnet. På ett år går det ca 365,24 synodiska dygn och 366,24 sideriska dygn. 
+
+\section{Sfärisk trigonometri}
+Himmeln är en sfär, alltså måste vi lära oss hur vi beräknar avstånd och vinklar på en sfär för att få en bättre förståelse för observationer.
+
+\subsection{Storcirklar}
+En \textbf{storcirkel} är skärningen mellan en sfär och ett plan som går genom sfärens centrum. Stora cirklar är de största möjliga cirklar som kan ritas på en sfär, och de delar sfären i två lika halvor. På Jorden är ekvatorn och longitudlinjerna exempel på storcirklar. Alla storcirklar har samma radie som själva sfären.
+\begin{figure}[h]
+    \centering
+    % Sätt in bild för exempel på stor cirkel
+    \includegraphics[width=0.6\textwidth]{2. Observation/tvärsnitt.png}
+    \caption{Storcirklar är skärningen av ett plan genom klotets mitt.}
+    \label{fig:great_circle}
+\end{figure}
+I sfärisk geometri mäts alla vinklar mellan storcirklar som visas i Figur \ref{Angles between circles}.
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{2. Observation/intersecting-circles.png}
+        \caption{Vinkeln mellan två storcirklar.}
+        \label{Angles between circles}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{2. Observation/spherical-triangle.png}
+        \caption{En sfärisk triangel.}
+        \label{spherical triangle}
+    \end{subfigure}
+    \caption{Två demonstrerande sfärer.}
+\end{figure}
+
+%På en sfär är vinkeln mellan en longitudlinje (dvs meridian) och ekvatorn 90° som visas i \textbf{Figur \ref{angles equater}}.
+\begin{comment}
+\begin{figure}[h]
+    \centering
+    % Sätt in bild för exempel på stor cirkel
+    \includegraphics[width=0.5\textwidth]{2. Observation/angles equater.jpg}
+    \caption{https://sos.noaa.gov/catalog/datasets/latitude-longitude-layers/}
+    \label{angles equater}
+\end{figure}
+\end{comment}
+
++++\subsection{Sinus- och cosinusformler för sfäriska trianglar}
+På ytan av en sfär bildas en sfärisk triangel av tre bågar av stora cirklar. Den sfäriska cosinuslagen och den sfäriska sinuslagen relaterar vinklar och sidor i dessa sfäriska trianglar. Betrakta den sfäriska triangeln som visas i \textbf{Figur \ref{spherical triangle}}.
+\begin{comment}
+\begin{figure}[h]
+    \centering
+    % Sätt in bild för exempel på stor cirkel
+    \includegraphics[width=0.5\textwidth]{2. Observation/sphrical traingle.png}
+    \caption{https://math.stackexchange.com/questions/110075/deriving-the-surface-area-of-a-spherical-triangle}
+    \label{spherical triangle}
+\end{figure}
+\end{comment}
+\\\\
+För en sfärisk triangel med sidorna \(a\), \(b\) och \(c\) (mätta i vinkelmått, såsom radianer), och vinklarna \(A\), \(B\) och \(C\) mot dessa sidor, är formlerna som följer:
+
+\textbf{Sfärisk cosinuslag:}
+\[
+\cos a = \cos b \cos c + \sin b \sin c \cos A
+\]
+
+\textbf{Sfärisk sinuslag:}
+\[
+\frac{\sin a}{\sin A} = \frac{\sin b}{\sin B} = \frac{\sin c}{\sin C}
+\]
+
+\noindent Dessa formler gör att vi kan beräkna vinklar eller sidor i en sfärisk triangel när vi känner till de andra kvantiteterna. \\
+\textbf{Viktig Not: Vi behöver bara tre komponenter av en sfärisk triangel för att kunna hitta de andra komponenterna.}
+
+\subsection{Exempel: Hitta avståndet mellan två städer på Jorden}
+
+Låt oss tillämpa sfärisk geometri för att hitta avståndet mellan två städer på Jorden. För att göra detta behöver vi latituden och longituden för varje stad. Låt oss snabbt gå igenom begreppen latitud och longitud:
+
+\begin{itemize}
+    \item \textbf{Latitud}: Den vinkelmässiga avståndet (båge av en storcirkel) från ekvatorn.
+    \item \textbf{Longitud}: Den vinkelmässiga avståndet, öster eller väster från prime meridian till en given punkt på en sfär.
+\end{itemize}
+
+\noindent Att representera latituden från ekvatorn är enkelt eftersom det är en båge av en storcirkel. Longitud är däremot inte en båge av en storcirkel utan definieras istället som en vinkel mätt från polpunkten. Dessa definitioner kan ofta vara förvirrande inom sfärisk geometri, så det är enklare att förklara dem med hjälp av en figur.
+\\\\
+I \textbf{Figur \ref{cities1}} visas två städer på Jorden. Det vinkelmässiga avståndet mellan städerna och ekvatorn är latituden, betecknad \( \Phi \). Därför är det vinkelmässiga avståndet mellan städerna och Nordpolen \( 90^\circ - \Phi \). Dessutom är skillnaden i longituderna \( \lambda \) viktig för att bestämma avståndet mellan två punkter på Jorden. Denna longitudskillnad mäts som en vinkel vid Nordpolen (punkt P), som visas i figuren. \\\\
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{2. Observation/two cities1.jpg}
+    \caption{Representation av två städer på Jorden}
+    \label{cities1}
+\end{figure}
+Det vinkelmässiga avståndet mellan två städer, betecknat \( \theta \), kan bestämmas genom att tillämpa cosinuslagen på den sfäriska triangel som bildas av städerna. Formeln ges av:
+\[
+\cos(\theta) = \cos(90^\circ - \phi_1) \cos(90^\circ - \phi_2) + \sin(90^\circ - \phi_1) \sin(90^\circ - \phi_2) \cos(\lambda_2 - \lambda_1)
+\]
+Genom att förenkla cosinustermerna får vi:
+\[
+\cos(\theta) = \sin(\phi_1) \sin(\phi_2) + \cos(\phi_1) \cos(\phi_2) \cos(\lambda_2 - \lambda_1)
+\]
+Där:
+\begin{itemize}
+    \item \( \phi_1, \phi_2 \) är latituderna för de två städerna.
+    \item \( \lambda_1, \lambda_2 \) är longituderna för de två städerna.
+    \item \( \theta \) är den centrala vinkeln mellan de två städerna.
+\end{itemize}
+För att konvertera detta vinkelmässiga avstånd till ett fysiskt avstånd (t.ex. kilometer), multiplicera den centrala vinkeln \( \theta \), uttryckt i radianer, med jordens radie. Formeln för det fysiska avståndet \( d \) blir då
+\[
+d = R \times \theta,
+\]
+där $R$ är jordens radie (6378 km).
+
+\subsection{Himmelssfären}
+
+Inom astronomi föreställer man sig ofta himlen som en enorm sfär som omger Jorden, känd som \textbf{himmelssfären}. Punkter på himmelssfären motsvarar stjärnor, planeter och andra objekt på himlen. Denna modell hjälper oss att visualisera himmelska koordinater och navigera på natthimlen.
+\\\\
+Betrakta en person som står någonstans på Jorden, som avbildas i Figur \ref{sky1}. Vi benämner jordens nordpol som P, och antar att nordpolen är en riktning i rymden, representerad av en vektor. Dessutom uppfattar vår person en horisont, avbildad som en linje som inkluderar de norra (N) och södra (S) punkterna som riktningar mot norr och söder på Jorden. Men dessa riktningar skiljer sig från riktningen mot den nordliga polen (P) på himlen, eftersom de är från observatörens perspektiv.
+\\\\
+Om vi betraktar en parallell riktning till P från observatören kan vi definiera punkten P på den himmelska sfären för observatören. Observera att på den himmelska sfären spelar endast riktningarna roll. Sfärens radie påverkar inte definitionen, och det antas normalt vara oändligt. För representations skull kommer vi att betrakta en liten radie här.
+\\\\
+Nu, betrakta jordens ekvator. Om vi tar en parallell storcirkel (representerad med orange färg) på himmelsfären, kan vi definiera \textbf{himmelsekvatorn}. Vinkeln mellan riktningen mot jordens nordpol och observatören är \( 90^\circ - \) latituden ($\Phi$) för observatören. Som visas i figuren definierar detta en motsvarande vinkel på himmelsfären. Riktningen som pekar uppåt på himlen för observatören är betecknad som \( z \) (\textbf{zenit}).\\\\
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{2. Observation/celecial sphere earth.png}
+    \caption{https://www.vectorstock.com/royalty-free-vector/planet-color-icon-earth-symbol-world-sign-vector-45684759}
+    \label{sky1}
+\end{figure}
+Nu tar vi bort Jorden och betraktar endast den himmelska sfären, roterar den så att observatören står vertikalt och \( z \) pekar uppåt. Detta ger oss bilden i Figur \ref{sky2}. I denna vy visas himmelsekvatorn och punkterna N, S, P och \( z \). Det finns ytterligare punkter som används för att beskriva himlen. De första och enklaste är Öst (E) och Väst (W) punkterna, belägna på horisonten. Intressant nog är de vid skärningen mellan himmelsekvatorn och horisontcirkeln. Vi har också punkten Q, som är belägen i motsatt riktning mot punkt P. Slutligen definierar vi punkterna R och T som de nedre och övre punkterna på himmelsekvatorn. Latitudvinkeln är också representerad i bilden.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{2. Observation/himmelssfären.png}
+    \caption{Viktiga punkter på himmelssfären.}
+    \label{sky2}
+\end{figure}
+Nedan finner du formella och mer precisa definitioner av dessa punkter:
+\begin{itemize}
+   \item \textbf{N} — riktningen mot norr på horisonten, enligt en kompass.  
+   \item \textbf{S} — riktningen mot söder på horisonten, enligt en kompass. 
+   
+   \item \textbf{P (Norra himmelspolen)}: Detta är punkten på himmelsfären som ligger direkt ovanför jordens nordpol. Den markerar den nordligaste punkten på himlen och är den punkt som alla stjärnor på norra halvklotet verkar rotera runt. Norra himmelspolen ligger mycket nära stjärnan Polaris, som vanligtvis kallas Polstjärnan. Det är en fast punkt, och dess höjd över horisonten är lika med observatörens latitud på norra halvklotet.
+    
+   \item \textbf{Q (Södra himmelspolen)}: Detta är punkten direkt ovanför jordens sydpol på himmelsfären. Den ligger mittemot norra himmelspolen. Södra himmelspolen är inte synlig från norra halvklotet men kan ses från södra halvklotet.
+    
+   \item \textbf{Z (Zenit)}: Zenit är punkten på himlen som ligger rakt ovanför observatören. Den representerar den "högsta" punkten på himmelsfären sett från en observatörs perspektiv. Höjden av zenit över horisonten är alltid 90° för varje observatör.
+    
+   \item \textbf{Ekvator (Himmelsekvatorn)}: Himmelsekvatorn är projektionen av jordens ekvator på himmelsfären. Den delar himmelsfären i norra och södra halvklotet, precis som jordens ekvator delar planeten i en nordlig och en sydlig halva. Himmelsekvatorn skär himmelsmeridianerna i räta vinklar. Ekvatorn är en imaginär cirkel som sträcker sig runt hela himlen, och stjärnor som befinner sig längs den går upp och ner exakt i öster och väster.
+    
+   \item \textbf{E (Öst)}: Punkten på himmelsfären där himmelsekvatorn skär horisontcirkeln i östlig riktning och markerar horisontens östligaste punkt.
+    
+   \item \textbf{W (Väst)}: Punkten på himmelsfären där himmelsekvatorn skär horisontcirkeln i västlig riktning och markerar horisontens västligaste punkt.
+    
+   \item \textbf{R och T (Översta och Nedersta Punkten av Himmelsekvatorn)} — Dessa punkter har ingen särskild betydelse; de representerar helt enkelt den högsta (längst ovanför horisonten) och den lägsta (längst under horisonten) positionen av himmelsekvatorn.
+
+\end{itemize}
+\section{Rymdkoordinater}
+Det finns flera olika koordinatsystem som astronomer använder. Alla dessa har olika syften och användningsområden och det är därför bra att ha koll på alla. När vi studerar stjärnhimlen brukar vi göra det enkelt för oss själva och se universum som geocentriskt vilket leder oss till att använda himmelssfären för våra system. Centralt för dessa system är att vi definierar den så kallade \textbf{ekliptikan} vilket är den bana på stjärnhimlen som solen tar under ett år, vilket också är den ungefära banan alla planeter tar över himlen. Denna linjen är i 23,5\degree  vinkel mot himmelsekvatorn och korsar i två punkter, \textbf{höstdagjämningspunkten} och \textbf{vårdagjämningspunkten}, vilket är där solen befinner sig under höstdagjämning respektive vårdagjämning.
+
+\subsection{Alt-azimut}
+Detta är kanske det mest intuitiva systemet och utgår mycket från hur vi ser saker från jorden. Systemet utgår från hur stjärnhimlen ser från observatörens håll. Vi behöver två koordinataxlar för att beskriva himlen. Den första drar vi jämte horisonten från rakt norr. Denna koordinaten kallar vi \textbf{azimut} - $A$ - och är i typ vilket väderstreck stjärnan ligger men anges i grader från norr. Nästa koordinataxel drar vi rakt uppåt från horisonten och kallar för \textbf{höjd/altitud} - $a$. Altituden är hur många grader över eller under horisonten stjärnan ligger. Över horisonten ger positiv altitud medan under horisonten ger negativ altitud. Alltså
+\begin{itemize}
+    \item \textbf{Höjd/altitud} är den vinkelräta avståndet från objektet till horisonten: negativt nedanför och positivt ovanför. Vid horisonten är $a = 0^\circ$, och vid zenit (rakt ovanför) är $a = 90^\circ$. Höjden kan inte överstiga 90 grader.
+    \item \textbf{Azimut} är den vinkelräta avståndet från norr längs horisonten, mätt medurs, och sträcker sig från 0° till 360°. Till exempel:
+    \begin{itemize}
+        \item Norr (N) har $A = 0^\circ$
+        \item Öst (E) har $A = 90^\circ$
+        \item Syd (S) har $A = 180^\circ$
+        \item Väst (W) har $A = 270^\circ$
+    \end{itemize}
+    Vissa system kan definiera azimut moturs från öst (t.ex. $A = -90^\circ$ för öst).
+\end{itemize}
+
+Även om dessa definitioner kan verka komplexa, gör en visualisering på en sfär, som visas i \autoref{aA1}, allt mycket tydligare.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{2. Observation/aA.jpg}
+    \caption{Representation av Höjd och Azimut system}
+    \label{aA1}
+\end{figure}
+Alt-azimut systemet är ett bra system för att ange hur teleskop ska riktas för att finna rätt stjärna utifrån väderstrecken. Problemet är att på grund av jordens rotation så ändras stjärnornas koordinater väldigt snabbt och eftersom jorden är rund så kommer observatörer på olika platser få olika koordinater för samma stjärna vid samma tid.
+
+\subsection{Ekvatoriellt (lokalt)}
+Det \textbf{Ekvatoriella (lokala)} koordinatsystemet är baserat på den himmelska ekvatorn och utgör ett steg mot det \textbf{Ekvatoriella (sideriska)} koordinatsystemet, som är oberoende av observatörens plats och tid. Jämfört med Alt-Azimut-koordinatsystemet, där koordinaterna snabbt förändras med tid och plats, erbjuder det lokala ekvatoriella systemet en mer stabil referensram. Det används ofta som ett mellanled för att överföra information från Alt-Azimut till det sideriska systemet.
+
+
+Detta system kräver två vinklar: **\textbf{Tidsvinkel (H)}** och **\textbf{Deklination (Dec eller $\delta$)}**.
+
+\begin{itemize}
+    \item \textbf{Tidsvinkel (H)} är som longitud men på himlen. Den mäts längs den himmelska ekvatorn, med start från punkten $T$ (den högsta punkten på den himmelska ekvatorn) och rör sig mot väster. Eftersom alla objekt roterar parallellt med ekvatorn, representerar denna vinkel tiden. Till exempel vid punkt T är $H = 0^\circ$. Punkten $W$ har $H = 90^\circ$, och punkten $E$ kan ha $H = -90^\circ$ eller $H = 270^\circ$ (vi föredrar $H = -90^\circ$).
+    \item \textbf{Deklination (Dec eller $\delta$)} är analog med höjd, men den definieras från den himmelska ekvatorn. När man rör sig norrut ökar deklinationen, och när man rör sig söderut minskar den. Till exempel:
+    \[
+    \text{Vid punkt P, } \delta = 90^\circ \quad \text{och vid punkt Q, } \delta = -90^\circ
+    \]
+    En punkt på den himmelska ekvatorn har $\delta = 0^\circ$.
+\end{itemize}
+
+För bättre förståelse, se illustrationerna i \autoref{deltaH1}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{2. Observation/deltaH.jpg}
+    \caption{Illustration av det Ekvatoriellt (lokalt) Koordinatsystemet}
+    \label{deltaH1}
+\end{figure}
+
+\subsection{Transformation mellan Alt-Azimut och Ekvatoriellt (lokalt)}
+För att utföra transformationen mellan Alt-Azimut och Ekvatoriellt (lokalt) är det första steget att identifiera de motsvarande vinklarna. Genom att tillämpa geometriska principer kan vi härleda dessa vinklar, som är avgörande för konverteringen. Dessa vinklar visas i \autoref{bothadelta}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{2. Observation/aAextra.jpg}
+        \caption{Alt-Azimut Koordinatsystem}
+        \label{fig:altazimuth}
+    \end{minipage} \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{2. Observation/deltaHextra.jpg}
+        \caption{Ekvatoriellt (lokalt)}
+        \label{fig:horizontal}
+    \end{minipage}
+    \caption{Motsvarande vinklar}
+    \label{bothadelta}
+\end{figure}
+I sfärisk geometri är en av de viktigaste trianglarna **PZX triangeln**, där $Z$ representerar objektet eller stjärnan vi observerar. Denna triangel är avgörande för att transformera mellan koordinatsystem.
+
+De vinklar och den information vi behöver kan alla samlas i denna triangel, som visas i figuren nedan:
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{2. Observation/pzx1.jpg}
+        \caption{Första illustration av PZX triangeln.}
+        \label{fig:pzx1}
+    \end{minipage} \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{2. Observation/pzx2.jpg}
+        \caption{Andra illustration av PZX triangeln.}
+        \label{fig:pzx2}
+    \end{minipage}
+    \caption{PZX Triangeln i Sfärisk Geometri.}
+    \label{fig:PZX}
+\end{figure}
+
+
+Som man kan se i figurerna spelar **breddgrad** även en roll i denna triangel. Genom att använda **cosinus**- och **sinus**-satserna kan vi utföra de nödvändiga transformationerna mellan de två koordinatsystemen.\\
+
+I sfärisk geometri, om du får några tre komponenter av en triangel (såsom vinklar eller sidlängder), kan du hitta de återstående okända. Till exempel:
+- Om du vet Deklination ($\delta$), Breddgrad ($\phi$) och Tidsvinkel ($H$), kan du beräkna Azimut ($A$) och Höjd ($a$).\\
+- Alternativt, genom att känna till Höjd ($a$), Tidsvinkel ($H$) och Deklination ($\delta$), kan du beräkna Breddgrad ($\phi$) och Azimut ($A$).
+
+Denna relation gör det möjligt att omvandla mellan olika koordinatsystem baserat på den tillgängliga informationen.
+
+
+\subsection{Ekvatoriellt (Sideriskt)}
+
+Det finns en viktig punkt på himmelsekvatorn kallad \textbf{vårdagjämningspunkten}. Denna punkt brukar symboliseras med \textcolor{black}{\textsf{♈}}$\vernal$, som representerar det första stjärntecknet i zodiaken, Väduren. Vårdagjämningspunkten markerar positionen i himlen (i stjärntecknet Väduren) där solen observeras vid början av våren. Det är också en av två tillfällen då solen korsar himmelsekvatorn. Därav är vårdagjämningspunkten en betydande punkt på himlen.
+
+I det \textbf{Ekvatoriella (Sideriska)} koordinatsystemet förblir \textbf{deklinationen ($\delta$)} som innan, medan tidsvinkel förkastas. Vi introducerar istället en mer generell koordinat: \textbf{rektascension} ($\alpha$), vilket är vinkeln, mätt moturs, längs himmelsekvatorn relativt vårdagjämningspunkten \textcolor{black}{\textsf{♈}}$\vernal$. Rektascension är analogt med tidsvinkeln, men med vissa skillnader.
+
+Under ett dygn kommer vårdagjämningspunkten att röra sig längs himmelsekvatorn relativt observatören på grund av jordrotationen. Genom att veta tiden på dygnet kan vi bestämma vårdagjämningspunktens position och som följd beräkna värdet av rektascension ($\alpha$). Detta koordinatsystem representeras tydligare i \autoref{fig:alpha11}
+
+\begin{comment}
+There is an important point on the celestial equator called the \textbf{Vernal Equinox}. It is commonly symbolized as \textcolor{black}{\textsf{♈}}$\vernal$, representing the zodiac sign \textbf{Aries}. The Vernal Equinox marks the position in the sky (within the Aries constellation) where, at the start of spring, the Sun is observed. It is also one of the two moments when the Sun crosses the celestial equator. Hence, the Vernal Equinox is a significant point in the sky.
+
+In the \textbf{Equatorial (Sidereal)} coordinate system, the \textbf{Declination} ($\delta$) remains the same as before, but we no longer use the Hour Angle (H). Instead, we introduce a more general coordinate: \textbf{Right Ascension} ($\alpha$), which is the angle measured along the celestial equator relative to the Vernal Equinox. Right Ascension is analogous to the Hour Angle, but not exactly the same. 
+
+Over the course of the day, the Vernal Equinox moves along the celestial equator due to the Earth's rotation. By knowing the time of day, we can determine the position of the Vernal Equinox and, consequently, calculate the value of Right Ascension ($\alpha$). This coordinate system is better represented in \autoref{fig:alpha11}
+\end{comment}
+
+\begin{figure}[H]
+    \centering
+\includegraphics[width=0.7\textwidth]{2. Observation/alpha1.jpg}  % Make sure the image file is in the same directory as your LaTeX file
+    \caption{Illustration av rektascension ($\alpha$) med avseende på vårdagjämningspunkten.}
+    \label{fig:alpha11}
+\end{figure}
+
+
+\subsection{Ekliptiska koordinatsystemet}
+Det \textbf{ekliptiska koordinatsystemet} är baserat på planet som jorden rör sig i omkring solen, kallat \textbf{ekliptikans plan}. Vägen solen tillryggalägger under ett år ligger i detta plan, och vinkeln mellan ekliptikans plan och himmelsekvatorn, kallad jordens \textbf{oblikvitet}, är ungefär \( \epsilon = 23,44^\circ \). Detta koordinatsystem är ofta visad tillsammans med himmelsekvatorn.
+
+Liknande det ekvatoriella koordinatsystemet använder det ekliptiska systemet två koordinater: \textbf{ekliptisk longitud (\( \lambda \))} och \textbf{ekliptisk latitud (\( \beta \))}. Dessa koordinater beskriver positionen av himmelska objekt relativt ekliptikan. Diagrammet i \autoref{eclipt1} illustrerar dessa koncept i mer detalj.
+
+\begin{comment}
+The \textit{ecliptic coordinate system} is based on the plane in which the Earth orbits around the Sun, also known as the \textit{ecliptic plane}. The path traced by the Sun over the course of a year lies within this plane, and the angle between the ecliptic plane and the celestial equator is approximately \( \epsilon = 23.44^\circ \). This system is often depicted alongside the celestial equator.
+
+Similar to the \textit{equatorial coordinate system}, the ecliptic system uses two main coordinates: \textit{Ecliptic Longitude} (\( \lambda \)) and \textit{Ecliptic Latitude} (\( \beta \)). These coordinates describe the position of celestial objects relative to the ecliptic plane. The diagram in \autoref{eclipt1} illustrates these concepts in detail.
+\end{comment}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\textwidth]{2. Observation/eclipt1.jpg}
+  \caption{Ekliptiska koordinatsystemet}
+  \label{eclipt1}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\textwidth]{2. Observation/vernal google.png}
+  \caption{Ekliptiska koordinatsystemet}
+  \label{eclipt1}
+\end{figure}
+För att transformera mellan det ekliptiska- och ekvatoriella koordinatsystemet använder vi oss av en rad transformationer som visas i \autoref{eclipt12}. Dessa transformationer är nödvändiga eftersom koordinatsystemen är definierade kring olika referensplan: ekliptikan (där jordens omloppsbana befinner sig i) och himmelsekvatorn (som har en lutning till ekliptikan motsvarande jordens oblikvitet).
+
+\begin{comment}
+To transform between the ecliptic and equatorial coordinate systems, we employ a series of transformations, as shown in \autoref{eclipt12}. These transformations are necessary because the two coordinate systems are defined by different reference planes: the ecliptic plane (in which the Earth's orbit lies) and the celestial equator (which is tilted relative to the ecliptic plane by the obliquity of the ecliptic).
+\end{comment}
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.45\textwidth}
+    \includegraphics[width=\textwidth]{2. Observation/eclipt1.jpg}
+    \caption{}
+    \label{eclipt11}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.45\textwidth}
+    \includegraphics[width=\textwidth]{2. Observation/eclipt2.jpg}
+    \caption{}
+    \label{eclipt22}
+  \end{subfigure}
+  \caption{Ekliptiska koordinatsystemet, korresponderande vinklar}
+  \label{eclipt12}
+\end{figure}
+
+Denna transformation är ytterligare illustrerad i \autoref{eclipt23}, där vi visar den korresponderande sfäriska triangeln skapad av transformationsprocessen. Den geometriska relationen mellan koordinaterna i det ekliptiska- och ekvatoriella systemet är nyckeln till en förståelse av hur koordinaterna i systemen förhåller sig till varandra.
+
+\begin{comment}
+This transformation is further illustrated in \autoref{eclipt23}, where we present the corresponding spherical triangle formed by the transformation process. The geometric relationships between the coordinates in the ecliptic and equatorial systems are key to understanding the mapping between the two systems.
+\end{comment}
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.45\textwidth}
+    \includegraphics[width=\textwidth]{2. Observation/eclipt1.jpg}
+    \caption{}
+    \label{eclipt112}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.45\textwidth}
+    \includegraphics[width=\textwidth]{2. Observation/eclipt3.jpg}
+    \caption{}
+    \label{eclipt221}
+  \end{subfigure}
+  \caption{Ekliptiska koordinatsystemet, korresponderande vinklar}
+  \label{eclipt23}
+\end{figure}
+
+Nu kan vi skriva olika ekvationer för den sfäriska triangeln vi har skapat. Dessa ekvationer tenderar att bli ganska långa. I nästa avsnitt tar vi och betraktar solen i det ekliptiska koordinatsystemet, vilket leder till många förenklingar.
+
+\begin{comment}
+Now we can write different equations for the spherical triangle that we formed. However, these equations tend to be quite long. Later, we move to the case where the Sun is represented in the ecliptic coordinate system, and some simplifications occur.
+\end{comment}
+
+\subsection{Solen på sfären}
+Solen rör sig längs ekliptikan. Detta innebär att vid början av våren, kring \textbf{20 mars}, befinner sig solen vid \textbf{vårdagjämningspunkten}. Vid början av sommaren (på norra halvklotet), kring \textbf{21 juni}, befinner sig solen vid sitt maximala vinkelavstånd över himmelsekvatorn, cirka \( 23.44^\circ \), som kallas \textbf{sommarsolståndet}. Vid början av hösten, kring \textbf{23 september}, befinner sig återigen solen på himmelsekvatorn i \textbf{höstdagjämningspunkten}. Vid början av vintern, kring \textbf{21 december}, är solen \( 23.44^\circ \) under himmelsekvatorn, vilket kallas \textbf{vintersolståndet}.
+
+Solen kan approximeras till att ha samma deklination under ett dygn, vilket innebär att den förflyttar sig parallellt med ekvatorn. Denna dygnsrörelse är visad i \autoref{season1}.
+
+\begin{comment}
+The Sun moves along the ecliptic circle. This means that at the beginning of spring, around \textbf{March 20}, the Sun is at the \textbf{Vernal Equinox}. At the beginning of summer (in the Northern Hemisphere), around \textbf{June 21}, the Sun reaches its maximum angular distance above the celestial equator, approximately \( 23.44^\circ \), marking the \textbf{Summer Solstice}. At the beginning of winter, around \textbf{December 21}, it is \( 23.44^\circ \) below the equator, marking the \textbf{Winter Solstice}.
+
+During the course of a single day, the Sun maintains a constant declination \( \delta \) (with a good approximation), meaning it moves parallel to the equator. This daily movement is depicted in \autoref{season1}.
+\end{comment}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\textwidth]{2. Observation/seasons.jpg}
+  \caption{Solens rörelse under ett dygn för olika årstider}
+  \label{season1}
+\end{figure}
+Låt oss nu gå tillbaka till det ekliptiska koordinatsystemet och representera solen med hjälp av detta. Då solen ligger i ekliptikan blir dess ekliptiska latitud \( \beta_{\text{sun}} = 0^\circ \). Detta visas i \autoref{suneclipt1}.
+
+\begin{comment}
+Now let's return to the ecliptic coordinate system and represent the Sun in this system. Since the Sun lies on the ecliptic, its ecliptic latitude \( \beta_{\text{sun}} = 0^\circ \). This is shown in \autoref{suneclipt1}.
+\end{comment}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\textwidth]{2. Observation/suneclipt1.jpg}
+  \caption{Solens rörelse under ett dygn i det ekliptiska koordinatsystemet}
+  \label{suneclipt1}
+\end{figure}
+Nu kan vi skriva några viktiga ekvationer som relaterar solens **rektascension** \( \alpha \), **ekliptiska longitud** \( \lambda \), och **deklination** \( \delta \). Bevisen av dessa lämnas åt läsaren:
+
+\begin{comment}
+At this point, we can write some important equations relating the Sun's **right ascension** \( \alpha \), **ecliptic longitude** \( \lambda \), and **declination** \( \delta \). The proof of these equations is left to the reader:
+\end{comment}
+
+\[
+\sin(\delta_{sun}) = \sin(\epsilon) \sin(\lambda_{sun}))
+\]
+
+\[
+\sin(\alpha_{sun})) = \frac{\tan(\delta_{sun})}{\tan(\epsilon)}
+\]
+
+Här är \( \lambda \) starkt kopplad till tiden på året, och vi kan beräkna det som sådan:
+
+\begin{comment}
+Here, \( \lambda \) is closely tied to the time of year, and we can calculate it as follows:
+\end{comment}
+
+\[
+\lambda(t) \approx \frac{360}{365.25} \cdot N 
+\]
+
+\textbf{N} är antalet dagar sedan vårdagjämningen (20 eller 21 mars). Detta räknas ut som:
+
+\begin{comment}
+\textbf{N} is the number of days since the vernal equinox (March 20 or 21). It is calculated as:
+\end{comment}
+
+\[
+N = \text{Dagens datum} - \text{Vårdagjämningens datum}
+\]
+
+\begin{comment}
+\subsection{Exercise}
+\begin{enumerate}
+    \item  
+    Consider someone who wants to fly from New York (40°N, 75°W) to Gothenburg (57°N, 12°E).  
+    What would be the great-circle distance they would travel, assuming Earth's radius is 6371 km?
+
+    \item draw the PZX triangle with all the angles.
+    
+    \item 
+    Consider someone who wants to travel from Paris (48°N, 2°E) to Sydney (34°S, 151°E).  
+    What would be the great-circle distance they would cover, assuming Earth's radius is 6371 km?
+
+    \item  
+The star Betelgeuse has a declination of \( \delta = 7^\circ \) and its current hour angle is \( H = 60^\circ \).  
+Consider an observer in Stockholm, Sweden (latitude \( \phi = 59^\circ \) North).  
+How much above the horizon is Betelgeuse at this moment (its Altitude)?
+
+\item
+The star Sirius has a declination of \( \delta = -17^\circ \).  
+An observer in Copenhagen, Denmark (latitude \( \phi = 55^\circ \) North) notices that Sirius is just rising above the horizon.  
+What is the hour angle of Sirius at the moment it rises?
+
+\item At latitude $\phi = 45^\circ\,$N, the star \textbf{Vega} (\,\(\delta = +39^\circ\), \(\alpha = 18^{\mathrm h}36^{\mathrm m}56^{\mathrm s}\)\,) is just rising on the eastern horizon.
+
+Alex wants to know in which direction he should look to see it's rising. Calculate its azimuth \(A\), measured eastward from true north, at the moment of rising (altitude \(h=0\)).
+
+
+\item At the beginning of spring, on \textbf{March 20th}, in \textbf{Paris, France}, a stick of length 1 meter is placed horizontally on the ground. At noon, the Sun is not directly overhead. Instead, it forms an angle with the horizon based on the location's latitude and the time of year. Calculate the length of the shadow cast by the stick at noon on this date. Assume that the stick is vertical and that the angle of elevation of the Sun is based on the latitude of Paris (approximately $48^\circ$ North) and the solar declination at the vernal equinox (which is $0^\circ$).
+
+
+\item On the \textbf{Vernal Equinox} (March 20th), in \textbf{Madrid, Spain}, Aria (1.8 meters tall) stands upright on the ground. At \textbf{12:00 PM}, Aria observes the shortest shadow. As the afternoon progresses, the shadow gets longer.
+
+Calculate the length of Aria's shadow at \textbf{3:00 PM}. Assume the latitude of Madrid is $40^\circ$.
+
+\item On a certain day during \textbf{spring}, Sarah notices the Sun positioned at an angle above the horizon. She wonders about the Sun's declination on this day.
+
+If the Sun's declination is approximately \textbf{10°}, what time of year is it likely to be?
+
+
+\item On \textbf{May 1st}, Victor mounts his camera on a tripod to capture the Sun’s path at local noon. Curious about how far north of the celestial equator the Sun appears, he asks you to find the Sun’s declination on that date.
+
+\item Prove the following relations for the sun: 
+\[
+\sin(\delta_{sun}) = \sin(\epsilon) \sin(\lambda_{sun}))
+\]
+
+\[
+\sin(\alpha_{sun})) = \frac{\tan(\delta_{sun})}{\tan(\epsilon)}
+\]
+
+
+
+\end{enumerate}
+\end{comment}
+
+\subsection{Mer om ekvatoriellt, J2000}
+J2000 är ett ekvatoriellt koordinatsystem med axlarna deklination (som ni känner igen) och \textbf{rektascension}. Rektascensionen är som timvinkeln utom att den utgår från vårdagjämningspunkten (alltså punkten där ekliptikan och himmelsekvatorn korsar) och är därför samma för alla observatörer. Rektascensionen går motsols samt mäts i timmar, minuter och sekunder. ett helt varv av rektascension är ett sideriskt dygn på 23h 56m 4,09s. \textbf{Notera!} En bågsekund deklination är inte samma avstånd som en sekund rektascension!
+\\\\
+J2000 är standardkoordinatsystemet för astronomi och värt att lära sig. 2000 delen av namnet kommer från att man använder år 2000 som epok för att beräkna stjärnornas koordinater. Eftersom norra himmelspolen rör sig över tid när jordens rotationsaxeln ändras så måste man välja vilket års position man ska använda, alltså vilken epok. Denna kommer behöva ändras i framtiden.
+\\\\
+J2000 har en variant som är värd att hålla koll på, \textbf{ICRS}. Detta är samma som J2000 i allt utom att den använder sig av grader (360 \degree för ett varv) istället för timmar, minuter och sekunder för rektascensionen. Graderna delas även ofta upp i decimaler istället för bågminuter och bågsekunder. Detta är det vanligaste systemet för datorer att använda.
+
+\subsection{Galaktiska koordinater}
+När man studerar vintergatan kan det vara användbart med ett annat koordinatsystem som är mer anpassat för situationen. Detta är galaktiska koordinater och utgår från galaxbandet på himlen. Den första koordinataxeln går jämte galaxbandet medsols från galaxens mitt och kallas \textbf{latitud}. Den andra axeln kallas \textbf{longitud} och mäter antalet grader över eller under galaxbandet. Båda dessa koordinater mäts i grader.
+
+
+\section{Himlavalvets förändring}
+Himlavalvet är i kontinuerlig förändring där planeter, månar och stjärnor rör sig över himlen, men även själva koordinatsystemet i sig förflyttar sig. Orsakerna och konsekvenserna av detta kommer vi ta upp här.
+
+\subsection{Precession}
+Jordens rotationsaxel har i dagsläget en lutning på ungefär \( \epsilon = 23,44^\circ \).  På grund av lutningen och det faktum att jorden är tillplattad (lite bredare vid ekvatorn än vid polerna) så kommer, primärt, solens och månens gravitationella dragning på jorden orsaka att jordaxeln roterar och bildar en kon. Denna effekt kallas \textbf{precession} och visas tydligare i \autoref{precession}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.4\textwidth]{2. Observation/Precession.jpg}
+  \caption{Precession av jordaxeln}
+  \label{precession}
+\end{figure}
+
+Detta har som konsekvens att stjärnornas koordinater i det ekvatoriella- och det ekliptiska koordinatsystemet ändras med tiden. Till exempel kommer Vega en dag ersätta Polaris som polstjärna då den norra himmelspolen kommer att ha flyttat sig.
+
+\subsection{Egenrörelse}
+Stjärnor har själva en hastighet genom kosmos, men då de är så långt borta så märks inte det lika tydligt som exempelvis planeterna. Denna rörelse spelar dock roll med tiden. Man kan dela upp en stjärnas rörelse i två komponenter: \textbf{radiell hastighet}, \(v_{r}\), och \textbf{tangentiell hastighet}, \(v_{t}\).
+
+Den radiella hastigheten är längs observatörens siktlinje och används främst vid bestämning av avstånd via dopplereffekten. Den tangentiella hastigheten är vinkelrät mot siktlinjen och denna kan skrivas om som vinkelhastighet och delas upp i två ytterligare komponenter: förändring av deklination, \(\mu_{\delta}\), och förändring av rektascension, \(\mu_{\alpha}\).
+
+\[
+\mu = v_{t}/d
+\]
+Där d är avståndet till stjärnan.
+\[
+\mu = \sqrt{(\mu_{\alpha}cos(\delta))^2 + \mu_{\delta}^2}
+\]
+Där \(\mu_{\alpha}cos(\mu_{\delta})\) motsvarar förändringen av rektascension av en stjärna med deklination \(\delta\). Med hjälp av detta kan man beräkna stjärnors totala hastighet:
+\[
+\mu = \sqrt{v_r^2 + v_t^2}
+\]
+På så vis kan vi veta medelhastigheten av stjärnor i vårt närområde.
+
+\section{Stjärnkartor}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{2. Observation/Chart_1.png}
+    \caption{En stjärnkarta tagen i Stockholm 1/6 2025 kl. 00:00.}
+    \label{fig:starchart}
+\end{figure}
+Stjärnkartor använda för att kartlägga himlen men används också ofta för problemlösning i både den svenska och internationella olympiaden. I en stjärnkarta brukar man sätta zenith (Z) i mitten med kardinalriktningarna utsatta på kanterna (det som blir observatörens horisont)
+
+\section{Namnsättning}
+För att kunna diskutera hur stjärnhimlen ser ut och vad som finns där finns det regler för namngivning av astronomiska objekt.
+
+\subsection{Stjärnnamngivning}
+Enligt den Internationella Astronomiska Unionen (IAU) har stjärnhimlen delats in 88 stjärnbilder baserade på grekisk mytologi. Dessa har officiella gränser vilket betyder att varje stjärna kan associeras med en av dessa stjärnbilder som visar dess ungefärliga plats. För de starkaste stjärnorna på himlen brukar man använda \textbf{Bayer designering} för att namnge dem. I detta system börjar namnet med en liten grekisk bokstav följt av stjärnbildens namn på latin. Bokstaven designerar vilken stjärna i ordningen av ljusstarkast i stjärnbilden det är. För övriga stjärnor finns stjärnkataloger, ofta kopplade till specifika intrument, som GAIA-katalogen.
+
+\subsection{Kataloger}
+För allting som inte är stjärnor eller planeter på himlen finns kataloger. Dessa brukar innehålla nebulosor, galaxer och stjärnhopar men detta kan variera. Namngivning för dessa objekt är katalognamnet (eller förkortning) följt av objektets nummer.
+\\\\
+Den kändaste av dessa kallas \textbf{Messier-katalogen}. Denna innehåller de allra största och ljusstarkaste objekten på himlen. Förkortningen för denna katalog är M och den har totalt 110 objekt. En något större och nyare katalog är \textbf{The New General Catalogue} som skrevs på 1800-talet. Förkortningen för denna är NGC och den innehåller 7840 objekt.
+
+\section{Teleskop}
+
+Teleskop är astronomens främsta verktyg när det kommer till observationer. Teleskop kommer i många olika former och alla har sina för och nackdelar men i grunden fungerar alla på samma sätt.
+
+\subsection{Optik}
+När vi gör observationer av objekt i rymden ligger de så långt bort att vi kan approximera ljuset från objekten som parallella ljusstrålar, detta är viktigt för att förstå hur optiken i ett teleskop fungerar.
+\\\\
+Teleskopets jobb är att ta ljus från en stor yta och koncentrera det på en liten yta, detta görs med en serie linser eller speglar. Teleskop som består av linser kallas för refraktorer och teleskop som använder sig av speglar kallas reflektorer. Alla teleskop består av ett objektiv och ett okular, dessa beskrivs ofta med en så kallad brännvidd och en fokallängd. Brännvidden är diametern på en ljusinsamlande öppningen och är mest relevant för objektivet och fokallängden är avståndet mellan öppningen och fokus eller den punkt där allt ljus samlas. 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\linewidth]{2. Observation/refraktor.png}
+    \caption{Schematisk bild av en refraktor. Linjerna visar ljusets väg i teleskopet.}
+    \label{fig:refraktor}
+\end{figure}
+I figuren ovan syns ett exempel på hur en refraktor kan se ut. Ljuset kommer in genom öppningen till höger där det bryts av en lins till fokus. Sedan bryter en lins i okularet ljuset igen så det träffar ögat återigen som parallella strålar och bilden kan återskapas på näthinnan. Den observante inser också att det man ser när man tittar genom ett teleskop kommer var upp och ner. 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{2. Observation/Newtonreflektor.png}
+    \caption{Schematisk bild över en refraktor. Linjerna visar ljusets väg i teleskopet.}
+    \label{fig:reflektor}
+\end{figure}
+Ovan syns en refraktor. Detta teleskop använder sig av paraboliska speglar för att uppnå samma effekt som refraktorn. Bilden visar en reflektor med så kallar newtonskt fokus detta innebär att det finns en sekundär spegel som är vinklad $45^o$ och dirigerar ut ljuset genom sidan på objektivet där vi återigen hittar ett okular. Det finns ett antal olika fokus som används i reflektor teleskop newtonskt är ett av dom enklaste ett annat som är mycket vanlig syns i figuren nedan och är helt enkelt ett hål i primär spegeln så man kan dirigera ljuset vidare till stora tunga instrument. 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{2. Observation/Keck-Primary-Mirror-Ethan-Tweedie.jpeg}
+    \caption{Här ser vi primärspegeln på ett av de två Keckteleskopen. Det finns ett rör mitt i där allt ljus från sekundärspegeln passerar till alla instrument nere i någon källare. Detta är ett så kallar Cassegrainfokus. \cite{keck_observatory_photos}}
+    \label{fig:keck}
+\end{figure}
+
+%Source: https://keckobservatory.org/media/photos/
+
+\subsection{Förstoring och upplösning}
+
+En viktigt egenskap hos ett teleskop är hur mycket förstoring det ger. Detta är viktigt att veta så vi kan välja rätt utrustning för att observera olika objekt. När vi observerar med ett teleskop använder vi oss av ett objektiv och ett okular. Dessa har varsin fokallängd och för att få fram förstoringen för uppställningen dividerar vi dessa fokallängderna med varandra.
+\begin{align}
+    \frac{\textbf{fokallängd objektiv}}{\textbf{fokallängd okular}} = \textbf{förstoring}
+\end{align}
+När vi observerar så kan det finnas objekt på himlen som verkar ligga väldigt nära varandra. I vissa fall kan dessa objekt ligga så nära varandra att de verkar vara ett och samma objekt när de observeras. Det finns en formel som beskriver hur små vinkelavstånd ett teleskop upplösa eller hur nära två stjärnor kan ligga varandra på himlen för att ett teleskop ska kunna urskilja dem. Formeln kallas för \textbf{Rayleighkriteriet} och ser ut som
+\begin{align}
+    \Theta = 1,22 \frac{\lambda}{D}.
+\end{align}
+I formeln ovan är $\lambda$ våglängden av ljuset vi observerar. $D$ är diametern på objektivet som används och $\Theta$ är det minsta vinkelavståndet teleskopet kan upplösa. Formeln antar små vinklar och faktorn 1,22 kommer från beräkningen av avståndet till första diffraktionsminimat, matematiskt kommer siffran från det första nollstället i första ordningens besselfunktion. 
+
+\subsection{Synfält och ljusinsamling}
+
+En annan viktig egenskap hos ett teleskop är hur mycket ljus de samlar in. Denna ljusinsamlingsförmåga är proportionell mot öppningens area eller kvadraten av öppningens radie. Ett stort teleskop kan alltså både upplösa mindre vinkelavstånd och samlar in mer ljus vilket ger en tydligare bild.
+\begin{align}
+    \textbf{Ljusinsamlingsförmåga} \propto D^2
+\end{align}
+Synfältet för ett teleskop är ett mått på hur stor del av himlen som syns genom teleskopet. Synfältet mäts i grader och beror på teleskopets förstoring och okularets synfält. Okularets synfält är en specifikation hos okularet och är givet av tillverkaren. För att få synfältet hos teleskopet dividerar vi okularets synfält med förstoringen hos teleskopet. 
+
+\begin{align}
+    \frac{\textbf{Synfält}_{\textbf{okular}}}{\textbf{Förstoring}} = \textbf{Synfält}
+\end{align}
+
+\subsection{Seeing och rymdteleskop}
+
+En annan utmaning med teleskop är det som kallas för atmosfärisk seeing. Det är ett samlingsnamn för alla atmosfäriska effekter som påverkar observationer med markbaserade teleskop. Turbulens, temperaturskillnader och variation i kemisk uppbyggnad är alla saker som påverkar hur ljuset bryts när det färdas genom atmosfären och försämrar kvaliten på de observationer man kan göra. En ideal plats för ett teleskop är därmed någonstans högt upp på en torr plats. 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = \linewidth]{2. Observation/potw1239a.jpg}
+    \caption{ESO's Paranal observatorie på den högsta punkten i Atacama öknen i Chile. \cite{eso_hard_day}}
+    \label{fig:paranal}
+\end{figure}
+Ett sätt att komma runt det där med seeing är att skjuta upp teleskopet i rymden och därmed undvika atmosfären helt. Rymdteleskop slipper alltså helt de nackdelar som finns med markbaserade teleskop. För vissa observationer är det till och med nödvändigt att observera från rymden då atmosfären inte släpper igenom alla våglängder. 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{2. Observation/atm_opacity.jpg}
+    \caption{Atmosfärens genomskinlighet för olika våglängder.\cite{eso_atm_opacity}}
+    \label{fig:atm-opacity}
+\end{figure}
+Dock är markbaserade teleskop fortfarande mycket viktiga för forskning då det är ekonomiskt orealistiskt att skicka upp teleskop i rymden av samma storlek som de vi kan bygga på marken. 
+
+\section{Uppgifter}
+\begin{multicols}{2}
+\begin{enumerate}
+\task  
+    Consider someone who wants to fly from New York (40°N, 75°W) to Gothenburg (57°N, 12°E).  
+    What would be the great-circle distance they would travel, assuming Earth's radius is 6371 km?
+
+    \task draw the PZX triangle with all the angles.
+    
+    \task 
+    Consider someone who wants to travel from Paris (48°N, 2°E) to Sydney (34°S, 151°E).  
+    What would be the great-circle distance they would cover, assuming Earth's radius is 6371 km?
+
+    \task  
+The star Betelgeuse has a declination of \( \delta = 7^\circ \) and its current hour angle is \( H = 60^\circ \).  
+Consider an observer in Stockholm, Sweden (latitude \( \phi = 59^\circ \) North).  
+How much above the horizon is Betelgeuse at this moment (its Altitude)?
+
+\task
+The star Sirius has a declination of \( \delta = -17^\circ \).  
+An observer in Copenhagen, Denmark (latitude \( \phi = 55^\circ \) North) notices that Sirius is just rising above the horizon.  
+What is the hour angle of Sirius at the moment it rises?
+
+\task At latitude $\phi = 45^\circ\,$N, the star \textbf{Vega} (\,\(\delta = +39^\circ\), \(\alpha = 18^{\mathrm h}36^{\mathrm m}56^{\mathrm s}\)\,) is just rising on the eastern horizon.
+
+Alex wants to know in which direction he should look to see it's rising. Calculate its azimuth \(A\), measured eastward from true north, at the moment of rising (altitude \(h=0\)).
+
+
+\task At the beginning of spring, on \textbf{March 20th}, in \textbf{Paris, France}, a stick of length 1 meter is placed horizontally on the ground. At noon, the Sun is not directly overhead. Instead, it forms an angle with the horizon based on the location's latitude and the time of year. Calculate the length of the shadow cast by the stick at noon on this date. Assume that the stick is vertical and that the angle of elevation of the Sun is based on the latitude of Paris (approximately $48^\circ$ North) and the solar declination at the vernal equinox (which is $0^\circ$).
+
+
+\task On the \textbf{Vernal Equinox} (March 20th), in \textbf{Madrid, Spain}, Aria (1.8 meters tall) stands upright on the ground. At \textbf{12:00 PM}, Aria observes the shortest shadow. As the afternoon progresses, the shadow gets longer.
+
+Calculate the length of Aria's shadow at \textbf{3:00 PM}. Assume the latitude of Madrid is $40^\circ$.
+
+\task On a certain day during \textbf{spring}, Sarah notices the Sun positioned at an angle above the horizon. She wonders about the Sun's declination on this day.
+
+If the Sun's declination is approximately \textbf{10°}, what time of year is it likely to be?
+
+
+\task On \textbf{May 1st}, Victor mounts his camera on a tripod to capture the Sun’s path at local noon. Curious about how far north of the celestial equator the Sun appears, he asks you to find the Sun’s declination on that date.
+
+\task Prove the following relations for the sun: 
+\[
+\sin(\delta_{sun}) = \sin(\epsilon) \sin(\lambda_{sun}))
+\]
+
+\[
+\sin(\alpha_{sun})) = \frac{\tan(\delta_{sun})}{\tan(\epsilon)}
+\]
+
+
+    \task \textbf{Anders på jorden} (Final 2024) Anders befinner sig på norra halvklotet och lade märke till att längden hos den kortaste skuggan för en 1,00 m lång vertikal stång en dag var 1,83 m och att den längsta skuggan samma dag var 9,99 m. Beräkna latituden för observatören och solens deklination denna dag.
+
+    \task (Final 2023) Hur lång tid tar en soluppgång på Nordpolen om soluppgången definieras från när någon del av solen blir synlig över horisonten tills hela solen är synlig? Försumma atmosfärens brytning. Jordens axellutning är $23,4\si{\degree}$.
+
+    \task (Final 2023) En katt vid namn Schrödinger på norra halvklotet märkte att längden på den kortaste skuggan från en $1.000$ m lång vertikal pinne under en viss dag var $l_{min}=1.732$ m, och att samma pinne på samma dag hade en maximal skugglängd på $5.671$ m. Bestäm latituden Schrödinger befinner sig på, samt solens deklination på den dagen. Solen kan modelleras som en punktkälla och du kan försumma atmosfäriska effekter.
+
+    \task \textbf{Hugo och teleskopet} (Final 2024) För ett ickeroterande oladdat svart hål kan man bestämma dess Hawkingstrålning. Detta motsvarar avdunstningen av ett svart hål och kan approximeras som svartkroppsstrålning. I verkligheten kan även andra typer av partiklar strålas ut, men för enkelhetens skull antar vi att strålningen endast består av fotoner. Hawkingtemperaturen för strålningen ges enligt
+\[
+T = \frac{\hbar c^3}{8 \pi GM  k_B}.
+\]
+    Hugo observerar ett svart hål med sitt teleskop. Det svarta hålet har massan $M = 10^{11}$ kg. Det svarta hålet befinner sig på ett avstånd $0,1$ Mpc. I många fall väljer man i fysik att skriva $\hbar$, vilket är ett alternativt sätt att skriva $\frac{h}{2\pi}$.
+    \begin{enumerate}
+        \item Bestäm vilken diameter på Hugos teleskop som krävs för att han skall kunna observera det svarta hålets Hawkingstrålning. Antag att Hugo kan uppfatta alla våglängder på hela spektrumet och att gränsmagnituden för ett teleskop beror på dess diameter (i meter) genom $$m = 16,77 + 5\log D.$$
+        \item Bestäm det svarta hålets resterande livstid $t$ om det svarta hålet håller en konstant Hawkingstrålning på $P = \frac{E}{t}$.
+    \end{enumerate}
+
+    \task (Final 2023) I magnethuset finns ett reflektorteleskop med 10 tums diameter spegel, F-tal f/10, och brännvidd 2500  mm. Bestäm om en människa kan urskilja Jupiters röda fläck (vilken har diameter $2,6 D_{\earth}$)med det teleskopet, när den använder ett okular med $25 \si{\milli\meter}$ brännvidd. Bortse från atmosfäriska störningar, och anta att Jupiter och Jorden ligger som närmast.
+\end{enumerate}
+\end{multicols}

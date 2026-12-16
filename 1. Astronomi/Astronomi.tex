@@ -1,0 +1,242 @@
+
+
+\chapter{Astronomi}
+
+\section{Parallax}
+Stjärnors rörelser över himlen är alltid mycket små på grund av deras enorma avstånd så för att upptäcka deras rörelser krävs specialiserade teleskop. Stjärnans rörelse på himlen har två komponenter: egenrörelse och parallax. Egenrörelsen kommer från att stjärnan i sig rör sig fritt med en viss hastighet medan parallaxen beror på perspektiv. 
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+
+% Draw the circle to the left
+\draw[thick] (-4,0) circle (1cm);
+
+% Draw the tangent lines from the circle to the star, and continue 1cm beyond the star
+\draw[thick] (-4,1) -- (4,0) -- (6,-0.25);  % tangent line 1, extended
+\draw[thick] (-4,-1) -- (4,0) -- (6,0.25); % tangent line 2, extended
+\draw[thick] (-4,0) -- (-4,1) node[midway, left] {1AU}; % AU-line
+\draw[thick] (-4,0.2) -- (-3.8,0.2) -- (-3.8,0); % 90-degree angle
+
+% Draw the line from the Sun to the star (dashed line)
+\draw[dashed, thick] (-4,0) -- (4,0) node[midway, above] {$d$};
+
+% Add annotations for the tangent lines
+\node[above] at (-4,1.1) {Jorden i juli};
+\node[below] at (-4,-1.1) {Jorden i januari};
+
+% Label the angle between the upper tangent line and d, as angle p
+\draw[thick] (2.2, 0) arc[start angle=180, end angle=172.87, radius=1.8cm];  % Arc for angle p
+\node at (1.8, 0.1) {$p$};  % Label angle p
+
+% Draw the Sun inside the circle with radius 0.1cm
+\draw[thick, fill=white] (-4,0) circle (0.12cm) node[below=0.1cm] {Solen};
+\draw[thick, fill=black] (-4,0) circle (0.02cm);
+
+% Draw the star
+\node[star, star points=5, star point ratio=2.5, draw=black, thick, fill=white, scale = 0.5] at (4,0) {};
+\node[below] at (4,-0.2) {stjärna};
+
+\end{tikzpicture}
+    \caption{Hur parallaxeffekten kommer från perspektivförändringar mot stjärnorna.}
+    \label{fig:enter-label}
+\end{figure}
+\noindent När jorden rör sig i sin omloppsbana kring solen kommer vår position relativt en stillastående stjärna ändras något. För oss kommer det se ut som att stjärnan rör sig på himlen med en period på ett år. Den vinkeln som stjärnan maximalt rör sig är dubbelt så stor som den så kallade parallaxvinkeln - $p$. Med trigonometri kan vi beräkna hur stort avståndet är till stjärnan som en funktion av parallaxen enligt
+\[
+d = \frac{1 \si{\au}}{\tan{p}}.
+\]
+Om vi antar att $p$ är mycket litet kan vi förenkla bort tangens i uttrycket. Utöver detta kan vi definiera en ny enhet så att den multiplikativa konstanten försvinner. Denna nya enhet kallar parsec och definieras som avståndet till en stjärna med parallaxen en bågsekund (1\degree/3600). Detta ger i rätt enheter
+\begin{equation}
+    d = \frac{1}{p}.
+\end{equation}
+
+\section{Flux och magnituder}
+Ljus är energi i form av vågor som rör sig i vakuum. Detta innebär att vi kan mäta hur starkt något lyser väldigt enkelt med vilken effekt det har. Inom astronomin har vi speciella namn för detta. Den totala effekten hos en stjärna kallar vi för \textbf{luminositet}, $L$, och den intensitet av stjärnans ljus som vi observerar på jorden kallas \textbf{flux}, $F$. Eftersom en stjärnas ljus är lika starkt i alla riktningar kan vi säga att energin sprider ut sig jämnt öve en sfär. Detta gör att vi kan beskriva fluxet som
+\begin{equation}
+    F = \frac{L}{4\pi d^2}
+    \label{eq: fluxformeln}
+\end{equation}
+där $d$ är avståndet till stjärnan. Ett annat sätt att beskriva flux som är väldigt vanligt i astronomin är \textbf{magnituder}, $m$. Detta är en logaritmisk skala från det antika Grekland. Oftast beskriver man skalan endast när man jämför två magnituder. Då ser den ut såhär:
+\begin{equation}
+    m_1-m_2 =  -2,5\lg{\frac{F_1}{F_2}}.
+    \label{eq: apparent magnitud}
+\end{equation}
+Alltså kommer en 10 gånger \textit{starkare} stjärna ha en magnitud som är 2,5 \textit{lägre}, notera: inte gånger. Magnitud 0 definierar man till stjärnan Vega. Om vi vill jämföra luminositeten av stjärnor kan vi istället använda oss av \textbf{absolut magnitud}, $M$. Den absoluta magnituden för en stjärna definieras som magnituden på ett avstånd av 10 parsec. Om vi sätter in (\ref{eq: fluxformeln}) i (\ref{eq: apparent magnitud}) och sätter avståndet till 10 pc får vi 
+\begin{equation}
+    m-M =  5\lg{\frac{d}{10\text{pc}}}
+    \label{eq: absolut magnitud}
+\end{equation}
+där $d$ är avståndet till stjärnan. Denna ekvationen kallas för \textbf{avståndsmodulen}. Värt att notera är att absoluta magnituder också kan skrivas som en kvot mellan luminositeter som tidigare:
+\begin{equation}
+    M_1-M_2 =  -2,5\lg{\frac{L_1}{L_2}}.
+    \label{eq: lum-mag}
+\end{equation}
+
+\subsection{Interstellära mediet}
+Mellan stjärnor är det inte bara tomt utan det finns stora mängder gas och stoft som absorberar ljus. Detta innebär att den apparenta magnituden måste justeras för all absorption med en faktor $A$. Detta kallar vi för \textbf{extinktion}. Vi får en justerad avståndsmodul enligt 
+\begin{equation}
+    m-M =  5\lg{\frac{d}{10\text{pc}}}+A.
+\end{equation}
+Om vi antar att gasen och stoftet har konstant optiskt djup längs vägen, alltså att absorptionen är  lika stark överallt, kan vi få fram ett linjärt förhållande enligt
+\begin{equation}
+    A = \mu d,
+\end{equation}
+där $\mu$ är gasens optiska djup. $\mu$ beror både på gasens densitet och våglängden hos ljuset vi studerar. Detta innebär att extinktion kan påverka färgen av stjärnor och därmed temperaturmätningar.
+
+\subsection{Bolometrisk korrektion}
+Ofta anges magnituder enbart i det optiska spektrumet, alltså synligt ljus, och all annan flux/luminositet bortkastas. När man bedriver astrofysik vill man dock ofta veta den totala luminositeten/magnituden av en stjärna och behöver därför korrigera för bortfallet. Detta kallas för \textbf{bolometrisk korrektion}. Korrektionen, $BC$, görs i magnituder och ser därav ut som
+\begin{equation}
+    M_{Bol.} = M_V+BC,
+\end{equation}
+där $M_{Bol.}$ är den bolometriska (totala) magnituden och $M_V$ är magnituden i det synliga filtret. Eftersom magnituder är definierade utifrån stjärnan Vega kommer stjärnor som liknar Vega i temperatur ha en bolometrisk korrektion nära 0 medan stjärnor som antingen är mycket kalla eller mycket varma kommer ha stora korrektioner. Bolometriska korrektionsfaktorn kan beräknas teoretiskt utifrån planckkurvan men i praktiken används alltid tabeller för att korrigera magnituder.
+
+
+\section{Svartkroppsstrålninmg}
+Spektrumet av en stjärna kan vara den viktigaste datapunkten av de tre när det kommer till dess analys. Genom spektrallinjer kan vi hitta stjärnans kemiska innehåll, genom spektrumets form kan vi hitta temperaturen - $T$ - och genom dess förflyttning kan vi hitta den radiala hastigheten.
+\begin{figure} [h]
+    \centering
+    \includegraphics[width=\linewidth]{1. Astronomi/spectrum-of-an-f-type-star_en.png}
+    \caption{Spektrumet av en typisk stjärna av typ F. \cite{IAU_OAE_Spectrum_F-type_star}}
+    \label{fig:enter-label}
+\end{figure}
+Stjärnor i huvuddelen av sina liv kan ses som perfekta svartkroppar. Detta innebär att vi kan använda oss av Plancks strålningslag som ser ut som följande
+\begin{equation}
+    B(\lambda, T) = \frac{2\pi hc^2}{\lambda^5}\frac{1}{e^{hc/\lambda k_B T}-1}
+\end{equation}
+där $h$ är Plancks konstant, $c$ är ljusets hastighet, $\lambda$ är våglängden av ljuset, $k_B$ är Boltzmanns konstant och $T$ är yttemperaturen av stjärnan. genom att derivera denna formel kan vi finna Wiens förskjutningslag, ett verktyg för att finna yttemperaturen enkelt från spektrat:
+\begin{equation}
+    \frac{\partial}{\partial \lambda}B(\lambda, T) = 0 \Rightarrow \lambda_{\text{max}} \cdot T = 2,898 \si{\milli\meter\kelvin}
+\end{equation}
+där $\lambda_{\text{max}}$ är den våglängd där stjärnan strålar mest. Genom att istället integrera över alla våglängder och vinklar får vi Stefan-Boltzmanns strålningslag:
+\begin{equation}
+    L = 4\pi R^2 \cdot \sigma T^4
+\end{equation}
+där $R$ är radien av stjärnan och $\sigma$ är Stefan-Boltzmanns konstant. På detta vis kan vi finna storlekarna av stjärnor.
+
+\section{Spektrallinjer}
+Stjärnspektrum följer inte plancks strålningslag perfekt och är därav inte perfekta svartkroppar. Dessa imperfektioner orsakas av att grundämnen i stjärnornas atmosfärer absorberar fotoner som motsvarar energinivåerna i deras elektronlager. Djupet av dessa linjer kan ge oss information om den kemiska sammansättningen av stjärnan. I praktiken består alla stjärnor till 75\% av väte, 24\% helium och resterande tyngre ämnen som vi kallar "metaller". Halten metaller kallas metallicitet.
+\\\\
+Spektrallinjernas bredd och position kan beräknas experimentellt och kan på så sätt användas som en referens för störningar och relativa hastigheter. För väte gäller Rydbergs formel för att finna våglängden för ljus i övergången mellan lager $n$ och $m$:
+\begin{equation}
+    \frac{1}{\lambda} = R_H\left(\frac{1}{n^2} - \frac{1}{m^2}\right),
+\end{equation}
+där $R_H = 1,097\cdot 10^7 \si{\per\meter}$ är Rydbergkonstanten och $\lambda$ är våglängden av ljuset som absorberas/emmitteras.
+
+\section{Radialhastighet}
+När det kommer till radial hastighet kan detta fås ur ekvationen för dopplerskift. När vi observerar ett spektrum kan spektrallinjer förflyttas jämfört med deras förväntade positioner, detta beror på att källan rör sig relativt oss. Klassiskt kan detta beskrivas
+\begin{equation}
+    \frac{\Delta f}{f} = \frac{v}{c} = z
+\end{equation}
+vilket gäller då $v<<c$. Detta kan göras mer exakt för högre $v$ relativistiskt enligt
+\begin{equation}
+    \frac{f_r}{f_e} = z+1 =\sqrt{\frac{1-v/c}{1+v/c}}
+\end{equation}
+där $f_r$ är den mottagna frekvensen och $f_e$ är den utsända.
+
+\subsection*{Viktiga formler}
+\begin{center}
+    \begin{tcolorbox}
+        $$ d = \frac{1}{p}$$
+        $$m_1 - m_2 = -2.5\lg\frac{F_1}{F_2}$$
+        $$m - M = 5\lg\frac{d}{10\si{\parsec}} + A$$
+        $$\lambda_{\text{max}}T = 2.898 \si{\milli\meter\kelvin}$$
+        $$L = 4\pi R^2 \cdot \sigma T^4$$
+        $$z = \sqrt{\frac{1-v/c}{1+v/c}}-1 \approx \frac{v}{c}$$
+    \end{tcolorbox}
+\end{center}
+
+\section{Uppgifter}
+\begin{multicols}{2}
+\begin{enumerate}
+    \task Över loppet av ett år verkar en stjärna flytta sig 0.38'' över natthimlen och sen tillbaka igen. Hur långt bort är stjärnan?
+
+    \task 2 stjärnor ligger mycket nära varandra på stjärnhimlen. Stjärnorna förväntas dessutom vara identiska i typ och luminositet, trots detta är den enas apparenta magnitud 1.5 högre än den andras. Under ett år flyttas dessa två 0.067'' jämfört varandra, hur långt borta är den första resp. andra stjärnan från solen?
+
+    \task Hur stort flux ger stjärnan Vega som har en apparent magnitud på 0.00? 
+    
+    \task Vilken absolut magnitud har en LED-lampa på 100W? Om vi antar att lampan endast skickar ut fotoner med våglängden 500 nm uniformt på en sfär runtomkring lampan, vad är medeltiden mellan två fotoner som träffar 1 m$^2$ vid 10 pc?
+    
+    \task $\zeta 1$ Lyr och $\zeta 2$ Lyr är två stjärnor som befinner sig väldigt nära varandra och som inte kan uppfattas som två skilda stjärnor utan teleskop. Deras enskilda magnituder är 4.30 respektive 5.70. Vilken magnitud skulle en människa se dem tillsammans? 
+    
+    \task En stjärna har en bolometrisk korrektion på -0.19. Vad är kvoten av ljusstyrkan mellan den strålning som stjärnan sänder ut i det synliga spektrumet jämtemot hela spektrumet? 
+    
+    \task Vilken magnitud har Jupiter vid opposition? \textit{Ledtråd:} Jupiter reflekterar ungefär 
+    34\% av den strålning som träffar planeten från solen. 
+    
+    \task Den lägsta magnituden en människa kan se vid perfekta tillstånd är runt 6.5. Det finns ungefär 9100 stjärnor som är mer ljusstark än 6.5 magnituder. Om alla dessa skulle vara fördelade jämt på himlen, vad skulle medelvinkeln mellan två närliggande stjärnor vara? 
+    
+    \task Betrakta en modell av stjärnan Dschubba ($\delta$ Sco), den centrala stjärnan i huvudet av konstellationen Skorpionen. Antag att Dschubba är en sfäriska svartkropp med en yttemperatur på 28,000 K och en radie på 5,16 $\times10^9$ m. Låt denna modellstjärnan vara 123 pc från jorden. Bestäm följande för stjärnan: luminositeten, absoluta bolometriska magnituden, apparenta bolometriska magnituden, avståndsmodulen, fluxet mätt vid stjärnans yta, fluxet mätt från jorden och den maximala våglängden $\lambda_{\text{max}}$. 
+    
+    \task Andromedagalaxen har en magnitud på 3.44. Detta borde betyda att om vi kan se stjärnor ned till 6.5 magnituder att vi relativt lätt borde kunna se Andromedagalaxen väldigt tydligt under normala nätter. Detta är dock inte fallet (pröva själv om du kan se andromedagalaxen med dina ögon, jämför också hur en stjärna med samma magnitud ser ut). Förklara varför Andromedagalaxen är mycket svårare att se än en stjärna med samma magnitud. Är det rimligt att använda en absolut magnitud från 10 pc när man talar om galaxer och stora objekt? 
+    
+    \task I vintergatans plan påverkar det interstellära mediet ljuset som färdas genom det till att minska sin ljusstyrka med ungefär 1,8 magnituder per kiloparsec. Om vi skulle observera en stjärna i huvudserien på andra sidan galaxen, vilken osäkerhet på stjärnans radie skulle vi då förväntas få? Avståndet till centrum av Vintergatan från oss är runt 8 kiloparsec, och vi kan anta att galaxen når ut till en radie på 13 kiloparsec. 
+    
+    \task Barnards stjärna är den stjärna med den största egenrörelsen av alla stjärnor (alltså vinkelhastighet över himlen) på 10,4$''$ per år. Stjärnan har en parallax på 547 mas (milliarcseconds). Stjärnan sänder även ut H$\alpha$ linjen med en våglängd på 656.039 nm som normalt har våglängden 656.281 nm i luft. När kommer denna stjärnan vara som närmast oss, och hur långt kommer den då vara? 
+    
+    \task Ett vanligt sätt att hitta gasmoln ute i rymden är att leta efter H I linjen eller 21 centimeter linjen. Denna uppstår när en elektron i en väteatom hoppar mellan två hyperfina energinivåer under ett så kallat spin-flip. Då ändras elektronens spin från att vara samma som protonen till att ha motsatt spin som protonen. Ignorerar vi några jobbiga saker kan vi uppskatta att $2,9\times 10^{-15}$ övergångar sker per sekund. Om ett lagom kompakt gasmoln med samma massa som vår sol består av 70\% väte befinner sig 442 pc från oss endast strålar denna 21cm linjen, vilken magnitud skulle den då ha?  
+    
+    \task Milles kör bil. Han gillar inte att stanna vid rödljus. Hur snabbt måste Milles köra för att få rödljuset (625 nm) att se grönt ut (505 nm) för honom? Om allt är relativ, kan han argumentera för varför han inte borde få böter?  
+
+    \task (Final 2023) Venus hastighet mäts med $12,5\si{\centi\meter}$ våglängd radiovågor, av en astronaut vid $1\si{\au}$ från solen (stationär, ej i omloppsbana), när Venus-Solen-Astronaut bildar en rät vinkel. Returvågen från radarns utsända ljus har våglängden $12,4988\si{\centi\meter}$. Räkna ut Venus omloppshastighet från detta.
+
+    \task (Final 2023) Anta att en typ 1a-supernova med absolut magnitud M = -19,5 skulle uppstå på avståndet $9 \si{\kilo\parsec}$ och att extinktionen orsakad av interstellära mediet är $0,9 \si{\magnitude\per\kilo\parsec}$ mellan oss och detta objekt. Beräkna vilken apparent magnitud supernovan skulle få.
+
+    \task (Finaluppgift 2021) På vilken punkt i rymden mellan solen och Sirius lyser dessa himlakroppar lika starkt? Sirius magnitud är -1.4 och dess avstånd är 2,637 pc.  
+
+    \task (Final 2023) Rymdteleskopet Kepler (senare K2), har sedan 2009 letat efter exoplaneter genom transitmetoden. Kring stjärnan Kepler-186 (KIC8120608) upptäckte Kepler-teleskopet 5 planeter, varav den yttersta, Kepler-186f, är av särskilt intresse. 
+
+    \begin{enumerate}
+        \item Kepler-186 har apparent magnitud $12,5\si{\magnitude}$, parallax $5,60\si{\milli\arcsec}$, och spektrummaximum vid $771,7 \si{\nano\meter}$. Bestäm stjärnans avstånd, radie, och luminositet.
+
+        \item Nedan finnes en s.k. ''folded`` ljuskurva från Kepler-186 med transits av Kepler-186f. Kepler-186f har en omloppsperiod på $129,9\si{\dag}$ och Kepler-186 har massa $0,47M_{\astrosun}$. Bestäm Kepler-186f:s radie och omloppsradie
+
+        \item Massan av Kepler-186f är svårestimerad, men vi antar att om det är en stenplanet har den en albedo på $0,3$, och om det är en gasjätte har den en albedo på $0,6$. Beräkna ekvilibriumtemperaturen av Kepler-186f, givet att den inte har en atmosfär.
+    \end{enumerate}
+
+    \task \textbf{Lätt att skina när man är omgiven av stjärnor} (Final 2024) Herkuleshopen, M13, är en klotformig globulär stjärnhop (kluster) i stjärnbilden Herkules. M13 är 6800 pc från oss och har en skenbar storlek på 20 bågminuter (i diameter) vilket motsvarar en radie på 19,8 pc, dessutom är magnituden av M13 5,8. 
+
+    \begin{enumerate}
+        \item  Om vi uppskattar att alla stjärnor i M13 liknar vår sol (vilket inte är ett korrekt antagande), hur mycket massa finns då i M13? 
+    
+        \item Uppskatta medelavståndet mellan två närliggande stjärnor i stjärnhopen. 
+    \end{enumerate}
+\end{enumerate}
+\end{multicols}
+        \begin{figure}[ht]
+\centering
+\includegraphics[scale=0.5]{1. Astronomi/kepler_186f_folded.png}
+\caption{En ljuskurva från Kepler-186 med vikta transits av Kepler-186f. Den röda linjen är best-fit från MCMC-simuleringar.}
+\label{fig:kepler_186_f}
+        \end{figure}
+\begin{multicols}{2}
+\begin{enumerate}
+    \task \textbf{Stjärnan Nova Stella.} Följande data har samlats från den avlägsna stjärnan Nova Stella med teleskop på jorden. Stjärnans apparenta magnitud är +9,9
+    \begin{enumerate}
+    \item Bestäm avståndet till stjärnan från Jorden.
+    \item Bestäm stjärnans luminositet i solluminositeter eller absoluta magnitud.
+    \item Bestäm stjärnans temperatur samt vilken typ av stjärna den är utifrån ett HR-diagram.
+    \item Bestäm stjärnans massa och radie i solmassor och solradier.
+    \item Bestäm stjärnans totala hastighet, inkludera både vinkelhastigheten över himlen och radial hastighet.
+    \item Bestäm när stjärnan kommer vara närmast oss om man bortser från gravitationella effekter. Vid vilket avstånd kommer den vara då?
+    \item Anta att all breddning av H$_\alpha$ linjen kommer från rotation (OBS! Ej fysikaliskt). Vad kommer stjärnans rotationstid vara då?
+    \end{enumerate}
+\end{enumerate}
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=\linewidth]{1. Astronomi/spektrumplot.png}
+    \caption{Spektrumet av Nova Stella. Datan har genererats via POLLUX.}
+    \label{fig:enter-label}
+\end{figure}
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=\linewidth]{1. Astronomi/linjeplot.png}
+    \caption{Inzoomad plot av H$_\alpha$ linjen i Nova Stella.}
+    \label{fig:enter-label}
+\end{figure}
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=\linewidth]{1. Astronomi/posplot.png}
+    \caption{Utveckling av Nova Stellas position över 3 år.Förväntad parallaxriktning är i y.}
+    \label{fig:enter-label}
+\end{figure}
+
+\end{multicols}

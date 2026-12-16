@@ -1,0 +1,52 @@
+\documentclass[openany]{report}
+\input{preamble}
+
+%Literally enda sättet jag får det att funka????
+\usepackage{eso-pic}
+% command to ship the image on *this* page only
+\newcommand\FrontPageImage{%
+  \AddToShipoutPictureBG*{%
+    \put(0,0){%
+      \includegraphics[width=\paperwidth,height=\paperheight]{Frontpage.png}%
+    }
+  }%
+}
+
+\begin{document}
+  \thispagestyle{empty}
+  \FrontPageImage       % adds the image behind page 1
+
+\newpage[2]
+\newpage
+\section*{Förord}
+Teorikompendiet är en resurs skapad för den svenska astronomiolympiadens finalvecka. Teorin som skrivs i kompendiet motsvarar de föreläsningar som ges under veckan och bör därför användas som stöd för den intresserade studenten. Problemen i kompendiet är skrivna som förberedelser till astronomiolympiadens finaltävling och håller därav i många fall hög nivå. Denna utgåva skapades specifikt för 2025 års final.
+\\\\
+Om man vill använda kompendiet för undervisning eller i annan verksamhet är det fritt fram att göra så men citera Astronomisk Ungdom och Astronomiolympiaden när ni gör så. Om ni har synpunkter eller vill få upplysningar om kompendiets innehåll så kan ni kontakta olympiaden direkt genom \href{mailto:astronomiolympiaden@rymdelev.se}{astronomiolympiaden@rymdelev.se}. 
+\\\\
+Vi vill tacka Viktor Stubbfält för bild och utformning av kompendiets framsida. Vi vill också tacka Jane Street, Skolverket och Folke Bernadottes minnesfond för finansiering till årets olympiad.
+
+\tableofcontents
+
+\input{1. Astronomi/Astronomi}
+
+
+\input{2. Observation/Observation}
+
+
+\input{3. Banmekanik/Banmekanik}
+
+
+\input{4. Astrofysik/Astrofysik}
+
+
+\input{5. Kosmologi/Kosmologi}
+
+
+\input{6. Statistik/Stats}
+
+
+\input{Facit}
+
+\printbibliography
+
+\end{document}

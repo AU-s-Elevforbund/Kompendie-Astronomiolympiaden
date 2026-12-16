@@ -1,0 +1,23 @@
+# Genererade filer från LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.xdv
+
+# Den kompilerade PDF:en byggs av GitHub Actions
+main.pdf
+AO-kompendium.pdf
+
+# Systemfiler
+.DS_Store
+Thumbs.db
